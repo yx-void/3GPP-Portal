@@ -10,13 +10,14 @@
       --text: #1e293b; --muted: #64748b; --navy: #0f172a;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
     header.nav {
       background: var(--navy); color: #fff; padding: 0 20px; height: 54px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(15,23,42,.2);
     }
-    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; white-space: nowrap; color: #fff; text-decoration: none; }
     .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-links a {
       color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600;
@@ -43,12 +44,39 @@
       flex: 1; height: 42px; border-radius: 9px; border: none; padding: 0 14px;
       font-size: 14px; outline: none; box-shadow: 0 4px 14px rgba(0,0,0,.18);
     }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
     .stat-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      cursor: pointer; transition: all .15s; text-align: left; font-family: inherit; width: 100%;
     }
+    .stat-card:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(26,115,232,.10); transform: translateY(-1px); }
+    .stat-card.active { border-color: var(--primary); background: #f8fbff; box-shadow: 0 0 0 2px rgba(26,115,232,.18); }
     .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
     .stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat-card .hint { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+
+    #meetingDrawer {
+      display: none; background: var(--card); border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(15,23,42,.06);
+    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .drawer-head h3 { margin: 0; font-size: 14.5px; color: var(--navy); }
+    .drawer-close {
+      border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 6px;
+      padding: 3px 9px; font-size: 12px; cursor: pointer;
+    }
+    .drawer-close:hover { background: #f1f5f9; }
+    .mt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 9px; }
+    .mt-item {
+      display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: inherit;
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #f8fafc;
+      transition: all .12s;
+    }
+    .mt-item:hover { border-color: var(--primary); background: #eff6ff; }
+    .mt-item .mt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .mt-item .mt-code { font-weight: 700; font-size: 13.5px; color: var(--navy); }
+    .mt-item .mt-meta { font-size: 11.5px; color: var(--muted); }
+
     .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; }
     .sec-title h2 { margin: 0; font-size: 17px; }
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
@@ -56,6 +84,8 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
       display: flex; flex-direction: column; gap: 6px;
     }
+    a.card-link { text-decoration: none; color: inherit; transition: all .15s; }
+    a.card-link:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(26,115,232,.09); transform: translateY(-1px); }
     .card h3 { margin: 0; font-size: 14.5px; line-height: 1.45; }
     .card h3 a { color: var(--navy); text-decoration: none; }
     .card h3 a:hover { color: var(--primary); }
@@ -63,6 +93,9 @@
       display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
       border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-right: 4px;
     }
+    .tag-live { background: #dcfce7; color: #15803d; }
+    .tag-up { background: #dbeafe; color: #1d4ed8; }
+    .tag-end { background: #f1f5f9; color: #475569; }
     .meta { font-size: 12px; color: var(--muted); }
     .summary { font-size: 13px; color: #334155; line-height: 1.55; }
     #searchResults { margin-top: 12px; display: none; }
@@ -71,12 +104,12 @@
 </head>
 <body>
   <header class="nav">
-    <div class="brand">📡 3GPP Portal</div>
+    <a class="brand" href="index.html">3GPP Portal</a>
     <nav class="nav-links">
-      <a href="index.html" class="active">🏠 首页总览</a>
-      <a href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">📅 会议日程</a>
-      <a href="#news">📰 最新进展</a>
-      <a href="guide.html">📖 科普与手册</a>
+      <a href="index.html" class="active">首页总览</a>
+      <a href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">会议日程</a>
+      <a href="#news">最新进展</a>
+      <a href="guide.html">科普与手册</a>
     </nav>
     <div class="mode-switch" title="切换面向非从业人员的科普视角或面向同行的专业视角">
       <button id="btnPlain" class="active" onclick="setMode('plain')">科普视角</button>
@@ -89,41 +122,91 @@
       <h1>看懂 5G-Advanced 与 6G 国际标准进展</h1>
       <p>自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。无需安装软件，支持按「科普视角」快速浏览，也支持「专业视角」直达会议议程与官方 FTP 原文。</p>
       <div class="search-bar">
-        <input id="globalSearch" type="text" placeholder="🔍 搜索会议、6G、AI/ML、NTN、RAN2 或科普词条..." oninput="runSearch(this.value)" />
+        <input id="globalSearch" type="text" placeholder="搜索会议、6G、AI/ML、NTN、RAN2 或科普词条..." oninput="runSearch(this.value)" />
       </div>
       <div id="searchResults"></div>
     </section>
 
     <section class="stats-grid">
-      <div class="stat-card"><div class="num" id="stLive">-</div><div class="lbl">🟢 正在进行的会议 (Live)</div></div>
-      <div class="stat-card"><div class="num" id="stUp">-</div><div class="lbl">🔵 即将召开的会议 (Upcoming)</div></div>
-      <div class="stat-card"><div class="num" id="stMt">-</div><div class="lbl">📅 当前纳管日程总数</div></div>
-      <div class="stat-card"><div class="num" id="stNews">-</div><div class="lbl">📰 官方最新新闻条目</div></div>
+      <button type="button" class="stat-card" id="cardLive" onclick="toggleMeetingDrawer('live')">
+        <div class="num" id="stLive">-</div>
+        <div class="lbl">正在进行的会议 (Live)</div>
+        <div class="hint">点击查看列表 →</div>
+      </button>
+      <button type="button" class="stat-card" id="cardUp" onclick="toggleMeetingDrawer('upcoming')">
+        <div class="num" id="stUp">-</div>
+        <div class="lbl">即将召开的会议 (Upcoming)</div>
+        <div class="hint">点击查看列表 →</div>
+      </button>
+      <button type="button" class="stat-card" id="cardAll" onclick="toggleMeetingDrawer('all')">
+        <div class="num" id="stMt">-</div>
+        <div class="lbl">当前纳管日程总数</div>
+        <div class="hint">点击展开全部 →</div>
+      </button>
+      <button type="button" class="stat-card" onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">
+        <div class="num" id="stNews">-</div>
+        <div class="lbl">官方最新新闻条目</div>
+        <div class="hint">点击直达新闻 →</div>
+      </button>
+    </section>
+
+    <section id="meetingDrawer">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">会议列表</h3>
+        <button type="button" class="drawer-close" onclick="closeMeetingDrawer()">收起 ✕</button>
+      </div>
+      <div class="mt-list" id="drawerList"></div>
     </section>
 
     <section id="releases">
-      <div class="sec-title"><h2>🗺️ Release 演进速览（5G-A → 6G）</h2><a href="guide.html#release" class="meta">查看详细说明 →</a></div>
+      <div class="sec-title"><h2>Release 演进速览（5G-A → 6G）</h2><a href="guide.html#release" class="meta">查看详细说明 →</a></div>
       <div class="card-grid">
-        <div class="card"><div><span class="tag">Rel-18</span><span class="meta">5G-Advanced 第一版</span></div><div class="summary">聚焦 AI/ML 空口研究、XR 增强、网络节能与 NTN 卫星通信演进。</div></div>
-        <div class="card"><div><span class="tag">Rel-19</span><span class="meta">5G-Advanced 持续增强</span></div><div class="summary">推进 AI/ML 标准化、通感一体（ISAC）研究与更低功耗物联网。</div></div>
-        <div class="card"><div><span class="tag">Rel-20</span><span class="meta">迈向 6G 研究起点</span></div><div class="summary">启动 6G 无线需求、空口架构与数据采集框架等基础研究。</div></div>
+        <a class="card card-link" href="guide.html#release">
+          <div><span class="tag">Rel-18</span><span class="meta">5G-Advanced 第一版</span></div>
+          <div class="summary">聚焦 AI/ML 空口研究、XR 增强、网络节能与 NTN 卫星通信演进。</div>
+        </a>
+        <a class="card card-link" href="guide.html#release">
+          <div><span class="tag">Rel-19</span><span class="meta">5G-Advanced 持续增强</span></div>
+          <div class="summary">推进 AI/ML 标准化、通感一体（ISAC）研究与更低功耗物联网。</div>
+        </a>
+        <a class="card card-link" href="guide.html#release">
+          <div><span class="tag">Rel-20</span><span class="meta">迈向 6G 研究起点</span></div>
+          <div class="summary">启动 6G 无线需求、空口架构与数据采集框架等基础研究。</div>
+        </a>
       </div>
     </section>
 
     <section id="news">
-      <div class="sec-title"><h2>📰 3GPP 官方最新进展</h2><span class="meta" id="newsUpdated">加载中...</span></div>
+      <div class="sec-title"><h2>3GPP 官方最新进展</h2><span class="meta" id="newsUpdated">加载中...</span></div>
       <div class="card-grid" id="newsGrid"><div class="card"><div class="meta">正在加载 data/news.json...</div></div></div>
     </section>
 
     <footer class="footer">
-      <div>🧪 Beta Version · 数据自动同步自 3GPP 官方网站与 FTP，仅供参考；个人标星与备注仅存浏览器本地。</div>
+      <div>Beta Version · 数据自动同步自 3GPP 官方网站与 FTP，仅供参考；个人标星与备注仅存浏览器本地。</div>
     </footer>
   </main>
 
   <script>
     const SCHEDULE_BASE = "https://yx-void.github.io/3GPPSchedule/";
-    const STATE = { mode: "plain", news: [], index: [], manifest: [] };
+    const STATE = { mode: "plain", news: [], index: [], manifest: [], drawerKey: "" };
+
     function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+    // 统一使用浏览器本地日期（与 3GPPSchedule 完全对齐）
+    function getTodayYmd() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getPhase(m, todayYmd) {
+      const s = String(m.start_date || "").trim();
+      const e = String(m.end_date || s).trim();
+      if (!s) return "ended";
+      if (todayYmd >= s && todayYmd <= e) return "live";
+      if (todayYmd < s) return "upcoming";
+      return "ended";
+    }
+
     function normalizeSearchUrl(rawUrl) {
       const u = String(rawUrl || "").trim();
       if (u.startsWith("schedule.html")) {
@@ -131,12 +214,59 @@
       }
       return u;
     }
+
     function setMode(m) {
       STATE.mode = m;
       document.getElementById("btnPlain").classList.toggle("active", m === "plain");
       document.getElementById("btnTech").classList.toggle("active", m === "tech");
       renderNews();
     }
+
+    function closeMeetingDrawer() {
+      STATE.drawerKey = "";
+      document.getElementById("meetingDrawer").style.display = "none";
+      ["cardLive", "cardUp", "cardAll"].forEach(id => document.getElementById(id).classList.remove("active"));
+    }
+
+    function toggleMeetingDrawer(key) {
+      if (STATE.drawerKey === key) { closeMeetingDrawer(); return; }
+      STATE.drawerKey = key;
+      ["cardLive", "cardUp", "cardAll"].forEach(id => document.getElementById(id).classList.remove("active"));
+      const cardId = key === "live" ? "cardLive" : (key === "upcoming" ? "cardUp" : "cardAll");
+      document.getElementById(cardId).classList.add("active");
+
+      const today = getTodayYmd();
+      let list = STATE.manifest.slice();
+      let title = `全部纳管会议日程（本地日期：${today}）`;
+      if (key === "live") {
+        list = list.filter(m => getPhase(m, today) === "live");
+        title = `正在进行的会议 Live（本地日期：${today}）`;
+      } else if (key === "upcoming") {
+        list = list.filter(m => getPhase(m, today) === "upcoming");
+        title = `即将召开的会议 Upcoming（本地日期：${today}）`;
+      }
+
+      document.getElementById("drawerTitle").textContent = `${title} — 共 ${list.length} 场`;
+      const box = document.getElementById("drawerList");
+      if (!list.length) {
+        box.innerHTML = `<div class="meta">当前分类下暂无会议。</div>`;
+      } else {
+        box.innerHTML = list.map(m => {
+          const ph = getPhase(m, today);
+          const badge = ph === "live"
+            ? '<span class="tag tag-live">Live</span>'
+            : (ph === "upcoming" ? '<span class="tag tag-up">Upcoming</span>' : '<span class="tag tag-end">Ended</span>');
+          const link = `${SCHEDULE_BASE}?meeting=${encodeURIComponent(m.id)}`;
+          return `<a class="mt-item" href="${esc(link)}" target="_blank" rel="noopener">
+            <div class="mt-top"><span class="mt-code">${esc(m.meeting_code || m.id)}</span>${badge}</div>
+            <div class="mt-meta">${esc(m.wg_name || "")}${m.start_date ? " · " + esc(m.start_date) : ""}${m.end_date ? " ~ " + esc(m.end_date) : ""}</div>
+            <div class="mt-meta">${esc(m.location || "3GPP")} · ${m.item_count || 0} 条日程</div>
+          </a>`;
+        }).join("");
+      }
+      document.getElementById("meetingDrawer").style.display = "block";
+    }
+
     function renderNews() {
       const box = document.getElementById("newsGrid");
       if (!STATE.news.length) {
@@ -155,6 +285,7 @@
         </div>`;
       }).join("");
     }
+
     function runSearch(qRaw) {
       const q = (qRaw || "").trim().toLowerCase();
       const box = document.getElementById("searchResults");
@@ -175,17 +306,18 @@
         </div>`;
       }).join("") + `</div>`;
     }
+
     async function init() {
+      const today = getTodayYmd();
       try {
         const mr = await fetch("data/manifest.json?t=" + Date.now());
         if (mr.ok) {
           const md = await mr.json();
           const list = md.meetings || [];
           STATE.manifest = list;
-          const today = new Date().toISOString().slice(0, 10);
           document.getElementById("stMt").textContent = list.length;
-          document.getElementById("stLive").textContent = list.filter(m => m.start_date && m.end_date && today >= m.start_date && today <= m.end_date).length;
-          document.getElementById("stUp").textContent = list.filter(m => m.start_date && today < m.start_date).length;
+          document.getElementById("stLive").textContent = list.filter(m => getPhase(m, today) === "live").length;
+          document.getElementById("stUp").textContent = list.filter(m => getPhase(m, today) === "upcoming").length;
         }
       } catch (_) {}
       try {
