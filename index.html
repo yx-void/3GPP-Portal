@@ -77,7 +77,7 @@
     .mt-item .mt-code { font-weight: 700; font-size: 13.5px; color: var(--navy); }
     .mt-item .mt-meta { font-size: 11.5px; color: var(--muted); }
 
-    .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; }
+    .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; gap: 10px; flex-wrap: wrap; }
     .sec-title h2 { margin: 0; font-size: 17px; }
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
     .card {
@@ -160,20 +160,12 @@
     </section>
 
     <section id="releases">
-      <div class="sec-title"><h2>Release 演进速览（5G-A → 6G）</h2><a href="guide.html#release" class="meta">查看全部版本 →</a></div>
-      <div class="card-grid">
-        <a class="card card-link" href="guide.html#rel-18">
-          <div><span class="tag">Rel-18</span><span class="meta">5G-Advanced 第一版（已冻结）</span></div>
-          <div class="summary">聚焦 AI/ML 空口研究、XR 增强、网络节能与 NTN 卫星通信演进。</div>
-        </a>
-        <a class="card card-link" href="guide.html#rel-19">
-          <div><span class="tag">Rel-19</span><span class="meta">5G-Advanced 持续增强（已冻结）</span></div>
-          <div class="summary">推进 AI/ML 标准化、通感一体（ISAC）研究与更低功耗物联网。</div>
-        </a>
-        <a class="card card-link" href="guide.html#rel-20">
-          <div><span class="tag">Rel-20</span><span class="meta">迈向 6G 研究起点（进行中）</span></div>
-          <div class="summary">启动 6G 无线需求、空口架构与数据采集框架等基础研究。</div>
-        </a>
+      <div class="sec-title">
+        <h2>Release 演进速览（5G-A → 6G）</h2>
+        <span class="meta" id="releasesUpdated"><a href="guide.html#release" class="meta">查看全部版本 →</a></span>
+      </div>
+      <div class="card-grid" id="releasesGrid">
+        <div class="card"><div class="meta">正在加载 data/releases.json...</div></div>
       </div>
     </section>
 
@@ -182,7 +174,9 @@
         <h2>3GPP 官方最新进展 <span class="tag" id="modeBadge">科普视角</span></h2>
         <span class="meta" id="newsUpdated">加载中...</span>
       </div>
-      <div class="card-grid" id="newsGrid"><div class="card"><div class="meta">正在加载 data/news.json...</div></div></div>
+      <div class="card-grid" id="newsGrid">
+        <div class="card"><div class="meta">正在加载 data/news.json...</div></div>
+      </div>
     </section>
 
     <footer class="footer">
@@ -192,14 +186,22 @@
 
   <script>
     const SCHEDULE_BASE = "https://yx-void.github.io/3GPPSchedule/";
-    const TAG_CN = { "6G": "下一代通信 6G", "AI/ML": "人工智能", "NTN": "卫星通信", "5G-A": "5G 升级版", "Rel-20": "6G 研究期", "XR": "扩展现实", "Sensing": "通感一体", "Security": "安全与隐私", "3GPP": "标准动态" };
-    const STATE = { mode: "plain", news: [], index: [], manifest: [], drawerKey: "" };
+    const TAG_CN = {
+      "6G": "下一代通信 6G", "AI/ML": "人工智能", "NTN": "卫星通信",
+      "5G-A": "5G 升级版", "Rel-20": "6G 研究期", "XR": "扩展现实",
+      "Sensing": "通感一体", "Security": "安全与隐私", "3GPP": "标准动态"
+    };
+    const STATE = { mode: "plain", news: [], releases: [], index: [], manifest: [], drawerKey: "" };
 
-    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
     function getTodayYmd() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
+
     function getPhase(m, todayYmd) {
       const s = String(m.start_date || "").trim();
       const e = String(m.end_date || s).trim();
@@ -208,22 +210,27 @@
       if (todayYmd < s) return "upcoming";
       return "ended";
     }
+
     function normalizeSearchUrl(rawUrl) {
       const u = String(rawUrl || "").trim();
       return u.startsWith("schedule.html") ? (SCHEDULE_BASE + u.slice("schedule.html".length)) : u;
     }
+
     function setMode(m) {
       STATE.mode = m;
       document.getElementById("btnPlain").classList.toggle("active", m === "plain");
       document.getElementById("btnTech").classList.toggle("active", m === "tech");
       document.getElementById("modeBadge").textContent = m === "plain" ? "科普视角" : "专业视角";
+      renderReleases();
       renderNews();
     }
+
     function closeMeetingDrawer() {
       STATE.drawerKey = "";
       document.getElementById("meetingDrawer").style.display = "none";
       ["cardLive", "cardUp", "cardAll"].forEach(id => document.getElementById(id).classList.remove("active"));
     }
+
     function toggleMeetingDrawer(key) {
       if (STATE.drawerKey === key) { closeMeetingDrawer(); return; }
       STATE.drawerKey = key;
@@ -234,14 +241,21 @@
       const today = getTodayYmd();
       let list = STATE.manifest.slice();
       let title = `全部纳管会议日程（本地日期：${today}）`;
-      if (key === "live") { list = list.filter(m => getPhase(m, today) === "live"); title = `正在进行的会议 Live（${today}）`; }
-      else if (key === "upcoming") { list = list.filter(m => getPhase(m, today) === "upcoming"); title = `即将召开的会议 Upcoming（${today}）`; }
+      if (key === "live") {
+        list = list.filter(m => getPhase(m, today) === "live");
+        title = `正在进行的会议 Live（${today}）`;
+      } else if (key === "upcoming") {
+        list = list.filter(m => getPhase(m, today) === "upcoming");
+        title = `即将召开的会议 Upcoming（${today}）`;
+      }
 
       document.getElementById("drawerTitle").textContent = `${title} — 共 ${list.length} 场`;
       const box = document.getElementById("drawerList");
       box.innerHTML = !list.length ? `<div class="meta">当前分类下暂无会议。</div>` : list.map(m => {
         const ph = getPhase(m, today);
-        const badge = ph === "live" ? '<span class="tag tag-live">Live</span>' : (ph === "upcoming" ? '<span class="tag tag-up">Upcoming</span>' : '<span class="tag tag-end">Ended</span>');
+        const badge = ph === "live"
+          ? '<span class="tag tag-live">Live</span>'
+          : (ph === "upcoming" ? '<span class="tag tag-up">Upcoming</span>' : '<span class="tag tag-end">Ended</span>');
         const link = `${SCHEDULE_BASE}?meeting=${encodeURIComponent(m.id)}`;
         return `<a class="mt-item" href="${esc(link)}" target="_blank" rel="noopener">
           <div class="mt-top"><span class="mt-code">${esc(m.meeting_code || m.id)}</span>${badge}</div>
@@ -251,6 +265,33 @@
       }).join("");
       document.getElementById("meetingDrawer").style.display = "block";
     }
+
+    function renderReleases() {
+      const box = document.getElementById("releasesGrid");
+      if (!box) return;
+      if (!STATE.releases.length) {
+        box.innerHTML = `<div class="card"><div class="meta">暂无已同步数据，运行 <code>scripts/sync_releases.py</code> 后将自动填充。</div></div>`;
+        return;
+      }
+      const isPlain = STATE.mode === "plain";
+      box.innerHTML = STATE.releases.map(r => {
+        const badgeCls = r.status === "Open" ? "tag-up" : "tag-end";
+        const sum = isPlain ? (r.summary_plain || r.summary_tech || "") : (r.summary_tech || r.summary_plain || "");
+        const meta = isPlain
+          ? `${r.marker || ""}（${r.status_cn || r.status}）`
+          : `${r.status} · Stage 3: ${r.stage3_freeze || "-"} · ASN.1: ${r.asn1_freeze || "-"}`;
+        const href = r.guide_url || `guide.html#${r.id}`;
+        const chips = !isPlain && (r.highlights || []).length
+          ? `<div class="tech-row">重点：${esc(r.highlights.join(" / "))}</div>`
+          : "";
+        return `<a class="card card-link" href="${esc(href)}">
+          <div><span class="tag">${esc(r.code)}</span><span class="tag ${badgeCls}">${esc(r.status_cn || r.status)}</span><span class="meta">${esc(meta)}</span></div>
+          <div class="summary">${esc(sum)}</div>
+          ${chips}
+        </a>`;
+      }).join("");
+    }
+
     function renderNews() {
       const box = document.getElementById("newsGrid");
       if (!STATE.news.length) {
@@ -272,13 +313,17 @@
         </div>`;
       }).join("");
     }
+
     function runSearch(qRaw) {
       const q = (qRaw || "").trim().toLowerCase();
       const box = document.getElementById("searchResults");
       if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
       const hits = STATE.index.filter(x => `${x.title} ${x.tag} ${x.summary}`.toLowerCase().includes(q)).slice(0, 8);
       box.style.display = "block";
-      if (!hits.length) { box.innerHTML = `<div class="card" style="color:#334155;"><div class="meta">未找到匹配 “${esc(qRaw)}” 的公开结果</div></div>`; return; }
+      if (!hits.length) {
+        box.innerHTML = `<div class="card" style="color:#334155;"><div class="meta">未找到匹配 “${esc(qRaw)}” 的公开结果</div></div>`;
+        return;
+      }
       box.innerHTML = `<div class="card" style="color:#1e293b;gap:8px;">` + hits.map(h => {
         const href = normalizeSearchUrl(h.url);
         const isExt = /^https?:\/\//i.test(href);
@@ -289,6 +334,7 @@
         </div>`;
       }).join("") + `</div>`;
     }
+
     async function init() {
       const today = getTodayYmd();
       try {
@@ -301,6 +347,18 @@
           document.getElementById("stUp").textContent = list.filter(m => getPhase(m, today) === "upcoming").length;
         }
       } catch (_) {}
+
+      try {
+        const rr = await fetch("data/releases.json?t=" + Date.now());
+        if (rr.ok) {
+          const rd = await rr.json();
+          STATE.releases = rd.items || [];
+          const el = document.getElementById("releasesUpdated");
+          if (el && rd.updated_at) el.textContent = "更新于 " + rd.updated_at;
+        }
+      } catch (_) {}
+      renderReleases();
+
       try {
         const nr = await fetch("data/news.json?t=" + Date.now());
         if (nr.ok) {
@@ -311,6 +369,7 @@
         }
       } catch (_) { document.getElementById("stNews").textContent = "0"; }
       renderNews();
+
       try {
         const ir = await fetch("data/search_index.json?t=" + Date.now());
         if (ir.ok) { STATE.index = (await ir.json()).items || []; }

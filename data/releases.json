@@ -1,0 +1,68 @@
+{
+  "updated_at": "2026-12-18 17:04 (UTC+8)",
+  "source": "https://www.3gpp.org/specifications-technologies/releases",
+  "online_checked": true,
+  "total": 3,
+  "items": [
+    {
+      "id": "rel-18",
+      "code": "Rel-18",
+      "name": "Release 18",
+      "marker": "5G-Advanced 第一版",
+      "status": "Frozen",
+      "status_cn": "已冻结",
+      "stage3_freeze": "2024-03",
+      "asn1_freeze": "2024-06",
+      "summary_plain": "5G-Advanced 第一阶段，聚焦 AI/ML 空口研究、XR 增强、网络节能与 NTN 卫星通信。",
+      "summary_tech": "Stage 3 冻结于 2024-03，ASN.1 冻结于 2024-06；完成 TR 38.843（AI/ML 空口研究）与 TR 38.848（Ambient IoT 范围研究）。",
+      "highlights": [
+        "AI/ML 空口研究",
+        "XR 增强",
+        "网络节能",
+        "NTN 卫星增强"
+      ],
+      "guide_url": "guide.html#rel-18",
+      "official_url": "https://www.3gpp.org/specifications-technologies/releases/release-18"
+    },
+    {
+      "id": "rel-19",
+      "code": "Rel-19",
+      "name": "Release 19",
+      "marker": "5G-Advanced 持续增强",
+      "status": "Open",
+      "status_cn": "进行中",
+      "stage3_freeze": "2025-09",
+      "asn1_freeze": "2025-12",
+      "summary_plain": "5G-Advanced 第二阶段增强，推进 5G 广播、RedCap 二期与卫星直连手机能力。",
+      "summary_tech": "Stage 3 冻结于 2025-09，ASN.1 冻结于 2025-12（SA#110）；涵盖 NR MBS 广播、RedCap Phase 2 与 NTN Phase 2。",
+      "highlights": [
+        "5G Broadcast / MBS",
+        "RedCap Ph2",
+        "NTN Ph2",
+        "Ambient IoT 研究"
+      ],
+      "guide_url": "guide.html#rel-19",
+      "official_url": "https://www.3gpp.org/specifications-technologies/releases/release-19"
+    },
+    {
+      "id": "rel-20",
+      "code": "Rel-20",
+      "name": "Release 20",
+      "marker": "5G-A 收官 + 6G 研究起点",
+      "status": "Open",
+      "status_cn": "进行中",
+      "stage3_freeze": "2027-03 (计划)",
+      "asn1_freeze": "2027-06 (计划)",
+      "summary_plain": "一边收官 5G-Advanced，一边正式开展 6G 场景、无线与网络架构基础研究。",
+      "summary_tech": "Stage 1 已于 2025-06 冻结，预计 2027-03 Stage 3 / 2027-06 ASN.1 冻结；承载全部 6G Study Items（TR 38.914 已于 2026-06 批准，TR 38.960 进行中）。",
+      "highlights": [
+        "6G Study Items",
+        "AI/ML 标准化",
+        "ISAC 通感一体",
+        "Ambient IoT Ph2"
+      ],
+      "guide_url": "guide.html#rel-20",
+      "official_url": "https://www.3gpp.org/specifications-technologies/releases/release-20"
+    }
+  ]
+}
