@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3GPP Intelligence Portal — 会议日程、进展汇总与开放科普</title>
+  <style>
+    :root {
+      --bg: #f4f6f9; --card: #ffffff; --primary: #1a73e8; --border: #e2e8f0;
+      --text: #1e293b; --muted: #64748b; --navy: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+    header.nav {
+      background: var(--navy); color: #fff; padding: 0 20px; height: 54px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(15,23,42,.2);
+    }
+    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 6px 11px; border-radius: 7px; transition: all .15s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(56,189,248,.18); color: #fff; }
+    .mode-switch {
+      display: inline-flex; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 2px;
+    }
+    .mode-switch button {
+      border: none; background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .mode-switch button.active { background: #1a73e8; color: #fff; }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 16px 48px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff; border-radius: 14px; padding: 28px 26px; margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; }
+    .hero p { margin: 0 0 16px; color: #cbd5e1; font-size: 14px; line-height: 1.6; max-width: 780px; }
+    .search-bar { display: flex; gap: 8px; max-width: 680px; }
+    .search-bar input {
+      flex: 1; height: 42px; border-radius: 9px; border: none; padding: 0 14px;
+      font-size: 14px; outline: none; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    }
+    .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; }
+    .sec-title h2 { margin: 0; font-size: 17px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card h3 { margin: 0; font-size: 14.5px; line-height: 1.45; }
+    .card h3 a { color: var(--navy); text-decoration: none; }
+    .card h3 a:hover { color: var(--primary); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-right: 4px;
+    }
+    .meta { font-size: 12px; color: var(--muted); }
+    .summary { font-size: 13px; color: #334155; line-height: 1.55; }
+    #searchResults { margin-top: 12px; display: none; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">📡 3GPP Portal</div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">🏠 首页总览</a>
+      <a href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">📅 会议日程</a>
+      <a href="#news">📰 最新进展</a>
+      <a href="guide.html">📖 科普与手册</a>
+    </nav>
+    <div class="mode-switch" title="切换面向非从业人员的科普视角或面向同行的专业视角">
+      <button id="btnPlain" class="active" onclick="setMode('plain')">科普视角</button>
+      <button id="btnTech" onclick="setMode('tech')">专业视角</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>看懂 5G-Advanced 与 6G 国际标准进展</h1>
+      <p>自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。无需安装软件，支持按「科普视角」快速浏览，也支持「专业视角」直达会议议程与官方 FTP 原文。</p>
+      <div class="search-bar">
+        <input id="globalSearch" type="text" placeholder="🔍 搜索会议、6G、AI/ML、NTN、RAN2 或科普词条..." oninput="runSearch(this.value)" />
+      </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="num" id="stLive">-</div><div class="lbl">🟢 正在进行的会议 (Live)</div></div>
+      <div class="stat-card"><div class="num" id="stUp">-</div><div class="lbl">🔵 即将召开的会议 (Upcoming)</div></div>
+      <div class="stat-card"><div class="num" id="stMt">-</div><div class="lbl">📅 当前纳管日程总数</div></div>
+      <div class="stat-card"><div class="num" id="stNews">-</div><div class="lbl">📰 官方最新新闻条目</div></div>
+    </section>
+
+    <section id="releases">
+      <div class="sec-title"><h2>🗺️ Release 演进速览（5G-A → 6G）</h2><a href="guide.html#release" class="meta">查看详细说明 →</a></div>
+      <div class="card-grid">
+        <div class="card"><div><span class="tag">Rel-18</span><span class="meta">5G-Advanced 第一版</span></div><div class="summary">聚焦 AI/ML 空口研究、XR 增强、网络节能与 NTN 卫星通信演进。</div></div>
+        <div class="card"><div><span class="tag">Rel-19</span><span class="meta">5G-Advanced 持续增强</span></div><div class="summary">推进 AI/ML 标准化、通感一体（ISAC）研究与更低功耗物联网。</div></div>
+        <div class="card"><div><span class="tag">Rel-20</span><span class="meta">迈向 6G 研究起点</span></div><div class="summary">启动 6G 无线需求、空口架构与数据采集框架等基础研究。</div></div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="sec-title"><h2>📰 3GPP 官方最新进展</h2><span class="meta" id="newsUpdated">加载中...</span></div>
+      <div class="card-grid" id="newsGrid"><div class="card"><div class="meta">正在加载 data/news.json...</div></div></div>
+    </section>
+
+    <footer class="footer">
+      <div>🧪 Beta Version · 数据自动同步自 3GPP 官方网站与 FTP，仅供参考；个人标星与备注仅存浏览器本地。</div>
+    </footer>
+  </main>
+
+  <script>
+    const SCHEDULE_BASE = "https://yx-void.github.io/3GPPSchedule/";
+    const STATE = { mode: "plain", news: [], index: [], manifest: [] };
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function normalizeSearchUrl(rawUrl) {
+      const u = String(rawUrl || "").trim();
+      if (u.startsWith("schedule.html")) {
+        return SCHEDULE_BASE + u.slice("schedule.html".length);
+      }
+      return u;
+    }
+    function setMode(m) {
+      STATE.mode = m;
+      document.getElementById("btnPlain").classList.toggle("active", m === "plain");
+      document.getElementById("btnTech").classList.toggle("active", m === "tech");
+      renderNews();
+    }
+    function renderNews() {
+      const box = document.getElementById("newsGrid");
+      if (!STATE.news.length) {
+        box.innerHTML = `<div class="card"><div class="meta">暂无已同步新闻，运行 <code>scripts/sync_3gpp_news.py</code> 后将自动填充。</div></div>`;
+        return;
+      }
+      box.innerHTML = STATE.news.slice(0, 9).map(n => {
+        const sum = STATE.mode === "plain"
+          ? (n.summary_plain || n.summary_tech || "点击标题查看 3GPP 官方新闻原文。")
+          : (n.summary_tech || n.summary_plain || "点击标题查看 3GPP 官方新闻原文。");
+        const tags = (n.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+        return `<div class="card">
+          <div>${tags}<span class="meta">${esc(n.date || "")}</span></div>
+          <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
+          <div class="summary">${esc(sum)}</div>
+        </div>`;
+      }).join("");
+    }
+    function runSearch(qRaw) {
+      const q = (qRaw || "").trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
+      const hits = STATE.index.filter(x => `${x.title} ${x.tag} ${x.summary}`.toLowerCase().includes(q)).slice(0, 8);
+      box.style.display = "block";
+      if (!hits.length) {
+        box.innerHTML = `<div class="card" style="color:#334155;"><div class="meta">未找到匹配 “${esc(qRaw)}” 的公开结果</div></div>`;
+        return;
+      }
+      box.innerHTML = `<div class="card" style="color:#1e293b;gap:8px;">` + hits.map(h => {
+        const href = normalizeSearchUrl(h.url);
+        const isExt = /^https?:\/\//i.test(href);
+        return `<div style="border-bottom:1px solid #eef2f6;padding-bottom:6px;">
+          <span class="tag">${esc(h.tag || h.type)}</span>
+          <a href="${esc(href)}" ${isExt ? 'target="_blank" rel="noopener"' : ''} style="font-weight:700;color:#0f172a;text-decoration:none;">${esc(h.title)}</a>
+          <div class="meta">${esc(h.date || "")} ${esc(h.summary || "")}</div>
+        </div>`;
+      }).join("") + `</div>`;
+    }
+    async function init() {
+      try {
+        const mr = await fetch("data/manifest.json?t=" + Date.now());
+        if (mr.ok) {
+          const md = await mr.json();
+          const list = md.meetings || [];
+          STATE.manifest = list;
+          const today = new Date().toISOString().slice(0, 10);
+          document.getElementById("stMt").textContent = list.length;
+          document.getElementById("stLive").textContent = list.filter(m => m.start_date && m.end_date && today >= m.start_date && today <= m.end_date).length;
+          document.getElementById("stUp").textContent = list.filter(m => m.start_date && today < m.start_date).length;
+        }
+      } catch (_) {}
+      try {
+        const nr = await fetch("data/news.json?t=" + Date.now());
+        if (nr.ok) {
+          const nd = await nr.json();
+          STATE.news = nd.items || [];
+          document.getElementById("stNews").textContent = STATE.news.length;
+          document.getElementById("newsUpdated").textContent = nd.updated_at ? ("更新于 " + nd.updated_at) : "";
+        }
+      } catch (_) { document.getElementById("stNews").textContent = "0"; }
+      renderNews();
+      try {
+        const ir = await fetch("data/search_index.json?t=" + Date.now());
+        if (ir.ok) { STATE.index = (await ir.json()).items || []; }
+      } catch (_) {}
+    }
+    init();
+  </script>
+</body>
+</html>
