@@ -6,24 +6,31 @@
   <title>3GPP 极简科普与使用手册</title>
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f4f6f9; color: #1e293b; line-height: 1.7; }
-    header { background: #0f172a; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header { background: #0f172a; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; }
     header a { color: #cbd5e1; text-decoration: none; margin-left: 14px; font-size: 13px; font-weight: 600; }
     header a:hover { color: #fff; }
-    main { max-width: 900px; margin: 22px auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 28px; }
-    h1 { margin-top: 0; } h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-top: 26px; }
+    main { max-width: 920px; margin: 22px auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 28px; }
+    h1 { margin-top: 0; }
+    h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-top: 28px; }
+    h3 { margin: 18px 0 6px; color: #0f172a; }
+    .rel-box { border: 1px solid #e2e8f0; border-left: 4px solid #1a73e8; background: #f8fafc; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    .rel-box:target { background: #eff6ff; border-color: #93c5fd; border-left-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(29,78,216,.15); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; margin-left: 6px; }
+    .badge-frozen { background: #e2e8f0; color: #334155; }
     code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
   </style>
 </head>
 <body>
   <header>
-    <strong>📖 3GPP 科普与使用手册</strong>
+    <strong>3GPP 科普与使用手册</strong>
     <nav>
-      <a href="index.html">🏠 首页总览</a>
-      <a href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">📅 会议日程</a>
+      <a href="index.html">首页总览</a>
+      <a href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">会议日程</a>
     </nav>
   </header>
   <main>
     <h1>3 分钟看懂 3GPP 与本站使用指南</h1>
+
     <h2 id="wg">1. 什么是 TSG RAN / SA / CT？</h2>
     <p>3GPP 是制定全球 4G/5G/6G 移动通信标准的国际组织，主要分为三大技术规范组（TSG）：</p>
     <ul>
@@ -31,10 +38,37 @@
       <li><strong>SA（业务与系统架构）：</strong> 负责业务需求、核心网架构、安全与网管（SA1~SA6）。</li>
       <li><strong>CT（核心网与终端）：</strong> 负责核心网与终端之间的信令协议与互通（CT1/3/4/6）。</li>
     </ul>
-    <h2 id="release">2. Release（版本）代表什么？</h2>
-    <p>3GPP 按 Release 推进标准：<strong>Rel-18 / Rel-19</strong> 属于 5G-Advanced（5G-A），<strong>Rel-20</strong> 启动 6G 相关需求与无线技术研究。</p>
+
+    <h2 id="release">2. Release（版本）演进详解（5G-A → 6G）</h2>
+
+    <div class="rel-box" id="rel-18">
+      <h3>Release 18（5G-Advanced 第一版）<span class="badge badge-frozen">Frozen 已冻结</span></h3>
+      <ul>
+        <li><strong>定位：</strong> 正式开启 5G-Advanced 时代的首个基线版本。</li>
+        <li><strong>重点方向：</strong> AI/ML 空口与核心网研究、XR（扩展现实）增强、网络节能、NTN 卫星通信增强、RedCap 演进与更精准定位。</li>
+      </ul>
+    </div>
+
+    <div class="rel-box" id="rel-19">
+      <h3>Release 19（5G-Advanced 持续增强）<span class="badge badge-frozen">Frozen 已冻结</span></h3>
+      <ul>
+        <li><strong>定位：</strong> 5G-Advanced 第二阶段增强版，承上启下衔接 6G 需求研究。</li>
+        <li><strong>重点方向：</strong> AI/ML 空口标准化推进、通感一体（ISAC）研究、移动性与 MIMO 持续增强、更广域的 NTN 覆盖与系统运维自动化。</li>
+      </ul>
+    </div>
+
+    <div class="rel-box" id="rel-20">
+      <h3>Release 20（迈向 6G 研究起点）<span class="badge">Open 进行中</span></h3>
+      <ul>
+        <li><strong>定位：</strong> 一边收官 5G-Advanced 演进，一边正式启动 6G Study Items（基础研究）。</li>
+        <li><strong>时间节点参考：</strong> Stage 1（2025-06）、Stage 2（2026-06）、Stage 3（2027-03），预计 2027-06 完成 ASN.1 冻结，6G 正式规范将在 Release 21 推进。</li>
+        <li><strong>重点方向：</strong> 6G 无线需求与性能指标（基于 ITU-R M.2160）、AI-native 空口、6G 数据采集与架构框架、低功耗与广覆盖增强。</li>
+      </ul>
+    </div>
+
     <h2 id="tdoc">3. 怎么看懂 TDoc 编号？</h2>
     <p>例如 <code>R2-2601234</code>：前两位 <code>R2</code> 表示 RAN2 工作组（<code>S</code>=SA，<code>C</code>=CT），<code>26</code> 表示 2026 年，后面的数字是该会议的提案流水号。</p>
+
     <h2>4. 本站怎么用？</h2>
     <ul>
       <li>在<strong>首页总览</strong>可按关键词搜索会议、新闻和科普词条，并支持切换「科普视角 / 专业视角」。</li>
