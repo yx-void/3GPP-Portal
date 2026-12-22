@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 17:32 (UTC+8)",
+  "updated_at": "2026-12-22 17:51 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
@@ -20,11 +20,20 @@
       "title": "Cold Calgary - Warm Debate & TSG Chair Interviews",
       "url": "https://www.3gpp.org/news-events/3gpp-news/calgary-videos",
       "date": "",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "3GPP冲刺5G升级版冻结，激辩6G起步方案",
+      "summary_plain": "通信标准组织正稳步推进5G升级版定稿，同时就6G如何从5G平滑过渡展开关键博弈，为2027年全面启动6G标准铺路。",
+      "summary_tech": "Rel-20 5G-A按计划推进，RAN1迎Stage 3冻结，RAN2/3/4于2027Q2冻结；6G研究进入收敛期，12月RAN#114将决断6G迁移锚点方案。",
+      "tech_points": [
+        "Rel-20 5G-A：RAN1本次会Stage 3冻结，RAN2/3/4于27Q2冻结",
+        "12月RAN#114将决策6G迁移：6G作锚点挂5G载波，或以5G为锚点",
+        "Rel-20 6G研究进入收敛尾声，6G WI规范范围拟于2027年3月获批"
+      ],
+      "refs": [
+        "Rel-20",
+        "TSG RAN#114",
+        "RAN1",
+        "Rel-21"
+      ],
       "tags": [
         "6G",
         "Rel-20"
@@ -69,11 +78,20 @@
       "title": "Magic in the air as RAN celebrate",
       "url": "https://www.3gpp.org/news-events/3gpp-news/2026-08-ran-wg",
       "date": "2026-08-28",
-      "title_cn": "",
-      "summary_plain": "2026 年 8 月 28 日，负责制定全球移动通信无线技术标准的 3GPP 无线接入网团队迎来了一场值得庆祝的时刻。这篇官方新闻记录了这一行业动态，展现了移动通信标准持续推进的积极进展。",
-      "summary_tech": "3GPP 官方发布 RAN WG（Radio Access Network Working Group）相关新闻动态，报道了 2026 年 8 月 28 日 RAN 团队的庆祝时刻。具体涉及的 WG 会议背景、Release 里程碑或空口技术进展详情，需参阅 3GPP 官方原文公告。",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "通信标准专家荷兰办慈善音乐会，为儿童医院募款",
+      "summary_plain": "制定全球移动通信标准的专家们在工作之余组建乐队举办慈善演出，为当地儿童医院募捐善款，展现了严谨技术工作之外的温暖社群力量。",
+      "summary_tech": "2026年8月RAN工作组在马斯特里赫特（SA/CT同期在布拉格）会期举办跨WG慈善社交活动，无协议变更，旨在凝聚R1–R4及成员企业交流。",
+      "tech_points": [
+        "会议分布：RAN各组在马斯特里赫特参会，TSG SA及CT各组同期在布拉格。",
+        "慈善募捐：两地售卖主题T恤已筹超7000欧元且夏季续售，捐赠当地儿童医院。",
+        "组织赞助：R2代表牵头，获MCC、MECC及华为、爱立信等14家成员赞助。"
+      ],
+      "refs": [
+        "RAN",
+        "TSG SA",
+        "CT WGs",
+        "MCC"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -82,11 +100,20 @@
       "title": "RAN5 Leadership Election",
       "url": "https://www.3gpp.org/news-events/3gpp-news/2026-ran5-election",
       "date": "2026-08-26",
-      "title_cn": "",
-      "summary_plain": "3GPP 发布了关于 RAN5 工作组（负责移动终端测试标准）2026 年 8 月 26 日领导层选举的官方消息。该选举将确定该工作组的新一届负责人，以继续推动手机等无线设备在全球范围内的合规与兼容性测试工作。",
-      "summary_tech": "3GPP 发布 TSG RAN WG5（RAN5）领导层选举（Leadership Election）官方动态，选举日期为 2026 年 8 月 26 日。RAN5 负责移动终端（UE）一致性测试规范的制定，此次选举关系到后续相关 Release 阶段 UE 测试标准工作的组织与推进。",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "全球手机测试标准工作组完成领导层换届",
+      "summary_plain": "国际通信标准组织负责手机合规测试的工作组选出新主席与副主席，其中中国电信专家当选副主席，有助于继续保障全球手机的互联互通与入网品质。",
+      "summary_tech": "RAN5#112上，高通Pradeep Gowda当选TSG RAN WG5主席，中国电信Lei Gao任副主席，延续UE一致性测试规范及全球认证的稳定性。",
+      "tech_points": [
+        "Pradeep Gowda任RAN5主席，曾任6届副主席及RF/RRM召集人。",
+        "中国电信Lei Gao于马斯特里赫特RAN5#112当选副主席。",
+        "新主席具25年RF/L1测试经验，接替摩托罗拉六届主席Jacob John。"
+      ],
+      "refs": [
+        "TSG RAN WG5",
+        "RAN5#112",
+        "LTE",
+        "5G"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -127,11 +154,20 @@
       "title": "Remembering Roland Beutler",
       "url": "https://www.3gpp.org/news-events/3gpp-news/roland-beutler",
       "date": "2026-06-25",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "缅怀5G广播标准关键推动者罗兰·博伊特勒",
+      "summary_plain": "德国广电专家博伊特勒于2026年6月逝世。他生前推动传统电视广播融入移动通信标准，让车载系统用5G看广播成为现实。",
+      "summary_tech": "3GPP悼念EBU代表兼5G-MAG副主席Beutler。他自2015年推动广电制作与分发需求纳入3GPP WG，并以5G Media2Go推进5G Broadcast。",
+      "tech_points": [
+        "自2015年起代表EBU在3GPP多个WG推动广电制作与分发需求标准化。",
+        "兼任EBU分发项目主席与MRP 5G-MAG副主席，推动需求转化为规范。",
+        "在SWR主持5G Media2Go项目，开创车载集成5G Broadcast先河。"
+      ],
+      "refs": [
+        "EBU",
+        "5G-MAG",
+        "5G Media2Go",
+        "5G Broadcast"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -140,11 +176,20 @@
       "title": "Mission Critical looks to 6G",
       "url": "https://www.3gpp.org/news-events/3gpp-news/mcx-ccw26",
       "date": "2026-06-16",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "应急与关键任务通信迈向6G，标准研究启动",
+      "summary_plain": "3GPP正推动警务、消防等应急关键通信向6G演进，近期还将完善监听启停、终端禁用等实用功能，提升救援调度可靠性。",
+      "summary_tech": "SA6推进Rel-20/21 MCX监听启停等增强，并基于TR 22.870与TS 22.270启动FS_MCX_MC，评估6G对MC应用层架构影响。",
+      "tech_points": [
+        "Rel-20推进环境监听启停与UE临时禁启用，Rel-21规划隐蔽监控。",
+        "依托TR 22.870与TS 22.270分析6G用例及业务需求。",
+        "FS_MCX_MC正研究6G MC架构演进及6G能力对MC应用层的影响。"
+      ],
+      "refs": [
+        "SA6",
+        "Rel-20",
+        "TR 22.870",
+        "FS_MCX_MC"
+      ],
       "tags": [
         "6G",
         "Rel-20"
