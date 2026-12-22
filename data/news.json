@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 12:49 (UTC+8)",
+  "updated_at": "2026-12-22 16:50 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
@@ -18,7 +18,7 @@
       "url": "https://www.3gpp.org/news-events/3gpp-news/calgary-videos",
       "date": "",
       "tags": [
-        "3GPP"
+        "AI/ML"
       ],
       "summary_plain": "",
       "summary_tech": ""
@@ -30,8 +30,8 @@
       "tags": [
         "3GPP"
       ],
-      "summary_plain": "",
-      "summary_tech": ""
+      "summary_plain": "移动卫星服务协会（MSSA）正式加入全球移动通信标准组织 3GPP，成为其“市场代表伙伴”，将在未来把卫星通信领域的市场需求与行业视角引入移动通信标准的制定中。",
+      "summary_tech": "MSSA（Mobile Satellite Services Association）正式以 Market Representation Partner（MRP）身份加入 3GPP，将向 3GPP 提供卫星移动通信（MSS）领域的市场与业务需求输入，助力非地面网络（NTN）等跨生态技术标准的演进与协同。"
     },
     {
       "title": "Working Group Reports to RAN Plenary #113 September 14, 2026",
@@ -40,18 +40,18 @@
       "tags": [
         "3GPP"
       ],
-      "summary_plain": "",
-      "summary_tech": ""
+      "summary_plain": "2026年9月14日，国际移动通信标准组织 3GPP 汇总发布了旗下各技术工作组向第 113 次无线接入网（RAN）全会提交的工作报告。这些报告介绍了全球移动通信无线接入技术标准的最新推进动态。",
+      "summary_tech": "本文汇总了各工作组（RAN WG）向 2026 年 9 月 14 日召开的 3GPP TSG RAN Plenary #113 提交的阶段性工作报告。报告集中反映了无线接入网相关 Release 下各技术方向的标准制定进展与重点议题状态。"
     },
     {
       "title": "Magic in the air as RAN celebrate August 28, 2026",
       "url": "https://www.3gpp.org/news-events/3gpp-news/2026-08-ran-wg",
       "date": "",
       "tags": [
-        "3GPP"
+        "AI/ML"
       ],
-      "summary_plain": "",
-      "summary_tech": ""
+      "summary_plain": "2026 年 8 月 28 日，负责制定全球移动通信无线技术标准的 3GPP 无线接入网团队迎来了一场值得庆祝的时刻。这篇官方新闻记录了这一行业动态，展现了移动通信标准持续推进的积极进展。",
+      "summary_tech": "3GPP 官方发布 RAN WG（Radio Access Network Working Group）相关新闻动态，报道了 2026 年 8 月 28 日 RAN 团队的庆祝时刻。具体涉及的 WG 会议背景、Release 里程碑或空口技术进展详情，需参阅 3GPP 官方原文公告。"
     },
     {
       "title": "RAN5 Leadership Election August 26, 2026",
@@ -60,8 +60,8 @@
       "tags": [
         "3GPP"
       ],
-      "summary_plain": "",
-      "summary_tech": ""
+      "summary_plain": "3GPP 发布了关于 RAN5 工作组（负责移动终端测试标准）2026 年 8 月 26 日领导层选举的官方消息。该选举将确定该工作组的新一届负责人，以继续推动手机等无线设备在全球范围内的合规与兼容性测试工作。",
+      "summary_tech": "3GPP 发布 TSG RAN WG5（RAN5）领导层选举（Leadership Election）官方动态，选举日期为 2026 年 8 月 26 日。RAN5 负责移动终端（UE）一致性测试规范的制定，此次选举关系到后续相关 Release 阶段 UE 测试标准工作的组织与推进。"
     },
     {
       "title": "3GPP Lifetime Achievement Award to Jacob John August 25, 2026",
@@ -70,8 +70,8 @@
       "tags": [
         "3GPP"
       ],
-      "summary_plain": "",
-      "summary_tech": ""
+      "summary_plain": "2026 年 8 月 25 日，全球移动通信标准组织 3GPP 宣布将终身成就奖授予 Jacob John，以表彰他在推动通信技术国际标准发展方面的长期重要贡献。由于当前仅提供新闻标题与链接而无法读取正文，具体获奖事迹需查看原文。",
+      "summary_tech": "3GPP 于 2026 年 8 月 25 日宣布向 Jacob John 授予 3GPP Lifetime Achievement Award，以认可其在 3GPP 标准化进程中的长期贡献。因无法访问链接获取正文，所涉具体 TSG/WG、Release 归属及技术贡献细节暂无法核实。"
     },
     {
       "title": "Study on Modernization of Specification Format and Procedures for 6G August 12, 2026",
