@@ -80,12 +80,18 @@
 
     .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; gap: 10px; flex-wrap: wrap; }
     .sec-title h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+
+    /* Release 卡片区保持等高对齐；新闻卡片区按内容顶部对齐，避免短卡片被拉出大段留白 */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: stretch; }
+    #newsGrid { align-items: start; }
+
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
       display: flex; flex-direction: column; gap: 7px;
     }
-    body.tech-mode .card.news-card { border-top: 3px solid #1e3a8a; }
+    .card.news-card { min-height: 148px; }
+    body.tech-mode .card.news-card { border-top: 3px solid #1e3a8a; min-height: 168px; }
+    .card.news-card.is-pending { background: #fafbfc; }
     a.card-link { text-decoration: none; color: inherit; transition: all .15s; }
     a.card-link:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(26,115,232,.09); transform: translateY(-1px); }
     .card h3 { margin: 0; font-size: 15px; line-height: 1.45; }
@@ -97,17 +103,30 @@
       border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-right: 4px; margin-bottom: 2px;
     }
     .tag-ref { background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
+    .tag-pending { background: #fef3c7; color: #92400e; font-weight: 600; }
     .tag-live { background: #dcfce7; color: #15803d; }
     .tag-up { background: #dbeafe; color: #1d4ed8; }
     .tag-end { background: #f1f5f9; color: #475569; }
     .meta { font-size: 12px; color: var(--muted); }
-    .summary { font-size: 13px; color: #334155; line-height: 1.6; }
-    .tech-points {
-      margin: 2px 0 0; padding: 8px 10px 8px 24px; background: #f8fafc;
-      border: 1px solid #e2e8f0; border-radius: 7px; font-size: 12.2px; color: #1e293b; line-height: 1.55;
+    .summary { font-size: 13px; color: #334155; line-height: 1.58; }
+
+    /* 专业要点块：默认展示紧凑要点；超长时支持一键展开/收起，保持页面视觉节奏 */
+    .tech-details {
+      margin-top: 2px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 10px;
     }
-    .tech-points li { margin-bottom: 3px; }
+    .tech-details summary {
+      cursor: pointer; font-size: 11.5px; font-weight: 700; color: #1e3a8a; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; user-select: none;
+    }
+    .tech-details summary::-webkit-details-marker { display: none; }
+    .tech-details summary::after { content: "展开 ▾"; font-weight: 600; color: #64748b; }
+    .tech-details[open] summary::after { content: "收起 ▴"; }
+    .tech-points {
+      margin: 6px 0 0; padding: 0 0 0 16px; font-size: 12px; color: #1e293b; line-height: 1.5;
+    }
+    .tech-points li { margin-bottom: 4px; }
     .tech-points li:last-child { margin-bottom: 0; }
+
     .tech-row {
       font-size: 11.5px; color: #475569; background: #f1f5f9; border-radius: 6px;
       padding: 5px 8px; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -240,8 +259,9 @@
     }
 
     function setMode(m) {
-      STATE.mode = m;
-      const isTech = m === "tech";
+      STATE.mode = m === "tech" ? "tech" : "plain";
+      try { localStorage.setItem("3gpp_portal_mode", STATE.mode); } catch (_) {}
+      const isTech = STATE.mode === "tech";
       document.body.classList.toggle("tech-mode", isTech);
       document.getElementById("btnPlain").classList.toggle("active", !isTech);
       document.getElementById("btnTech").classList.toggle("active", isTech);
@@ -343,26 +363,37 @@
         const tagsHtml = (n.tags || ["3GPP"]).map(t => `<span class="tag">${esc(isPlain ? (TAG_CN[t] || t) : t)}</span>`).join("");
 
         if (isPlain) {
+          const hasPlain = Boolean(n.summary_plain);
           const displayTitle = n.title_cn || n.title;
-          const sum = n.summary_plain || "通俗解读正在同步中，点击标题查看 3GPP 官方动态。";
-          return `<div class="card news-card">
-            <div>${tagsHtml}${n.date ? `<span class="meta">${esc(n.date)}</span>` : ""}</div>
+          const sum = n.summary_plain || "中文导读待同步，点击标题查看 3GPP 官方原文。";
+          const pendingBadge = hasPlain ? "" : `<span class="tag tag-pending">待同步</span>`;
+          return `<div class="card news-card${hasPlain ? "" : " is-pending"}">
+            <div>${tagsHtml}${pendingBadge}${n.date ? `<span class="meta">${esc(n.date)}</span>` : ""}</div>
             <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(displayTitle)}</a></h3>
             <div class="summary">${esc(sum)}</div>
           </div>`;
         }
 
+        const hasTech = Boolean(n.summary_tech);
         const refsHtml = (n.refs || []).map(r => `<span class="tag tag-ref">${esc(r)}</span>`).join("");
-        const sum = n.summary_tech || "尚未生成深度专业摘要，请点击右下角查看 3GPP 官方原文。";
-        const pts = (n.tech_points || []).length
-          ? `<ul class="tech-points">${n.tech_points.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>`
+        const pendingBadge = hasTech ? "" : `<span class="tag tag-pending">待同步</span>`;
+        const sum = n.summary_tech || "专业摘要待同步，点击右下角直达 3GPP 官方原文。";
+        const ptsArr = n.tech_points || [];
+        const ptsTotalLen = ptsArr.join("").length;
+        // 简短要点直接展开，超长旧要点默认折叠，兼顾“一眼看干货”和页面齐整度
+        const openAttr = ptsTotalLen <= 150 ? " open" : "";
+        const ptsHtml = ptsArr.length
+          ? `<details class="tech-details"${openAttr}>
+               <summary>技术要点（${ptsArr.length} 条）</summary>
+               <ul class="tech-points">${ptsArr.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>
+             </details>`
           : "";
-        return `<div class="card news-card">
-          <div>${tagsHtml}${refsHtml}</div>
+        return `<div class="card news-card${hasTech ? "" : " is-pending"}">
+          <div>${tagsHtml}${refsHtml}${pendingBadge}</div>
           <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
           ${n.title_cn ? `<div class="sub-title">中文速览：${esc(n.title_cn)}</div>` : ""}
           <div class="summary">${esc(sum)}</div>
-          ${pts}
+          ${ptsHtml}
           <div class="tech-row">
             <span>发布：${esc(n.date || "3GPP 官网")} · 标签：${esc((n.tags || []).join(" / "))}</span>
             <a href="${esc(n.url)}" target="_blank" rel="noopener">原文 →</a>
@@ -393,6 +424,21 @@
     }
 
     async function init() {
+      try {
+        const saved = localStorage.getItem("3gpp_portal_mode");
+        if (saved === "tech" || saved === "plain") {
+          STATE.mode = saved;
+          const isTech = saved === "tech";
+          document.body.classList.toggle("tech-mode", isTech);
+          document.getElementById("btnPlain").classList.toggle("active", !isTech);
+          document.getElementById("btnTech").classList.toggle("active", isTech);
+          document.getElementById("modeBadge").textContent = isTech ? "专业视角 · 规范与干货" : "科普视角 · 中文导读";
+          document.getElementById("heroDesc").textContent = isTech
+            ? "当前为「专业视角」：展示英文原题、冻结里程碑（Stage 3 / ASN.1）、涉及 TSG/WG/规范号及正文提炼的技术要点。"
+            : "自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。当前为「科普视角」，自动将英文动态转为中文大白话导读。";
+        }
+      } catch (_) {}
+
       const today = getTodayYmd();
       try {
         const mr = await fetch("data/manifest.json?t=" + Date.now());
