@@ -12,6 +12,7 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+    body.tech-mode { --bg: #eef2f7; }
     header.nav {
       background: var(--navy); color: #fff; padding: 0 20px; height: 54px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -78,27 +79,46 @@
     .mt-item .mt-meta { font-size: 11.5px; color: var(--muted); }
 
     .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; gap: 10px; flex-wrap: wrap; }
-    .sec-title h2 { margin: 0; font-size: 17px; }
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .sec-title h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex; flex-direction: column; gap: 7px;
     }
+    body.tech-mode .card.news-card { border-top: 3px solid #1e3a8a; }
     a.card-link { text-decoration: none; color: inherit; transition: all .15s; }
     a.card-link:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(26,115,232,.09); transform: translateY(-1px); }
-    .card h3 { margin: 0; font-size: 14.5px; line-height: 1.45; }
+    .card h3 { margin: 0; font-size: 15px; line-height: 1.45; }
     .card h3 a { color: var(--navy); text-decoration: none; }
     .card h3 a:hover { color: var(--primary); }
+    .sub-title { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
     .tag {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
-      border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-right: 4px;
+      border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-right: 4px; margin-bottom: 2px;
     }
+    .tag-ref { background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
     .tag-live { background: #dcfce7; color: #15803d; }
     .tag-up { background: #dbeafe; color: #1d4ed8; }
     .tag-end { background: #f1f5f9; color: #475569; }
     .meta { font-size: 12px; color: var(--muted); }
-    .summary { font-size: 13px; color: #334155; line-height: 1.55; }
-    .tech-row { font-size: 11.5px; color: #475569; background: #f1f5f9; border-radius: 6px; padding: 5px 8px; margin-top: 2px; }
+    .summary { font-size: 13px; color: #334155; line-height: 1.6; }
+    .tech-points {
+      margin: 2px 0 0; padding: 8px 10px 8px 24px; background: #f8fafc;
+      border: 1px solid #e2e8f0; border-radius: 7px; font-size: 12.2px; color: #1e293b; line-height: 1.55;
+    }
+    .tech-points li { margin-bottom: 3px; }
+    .tech-points li:last-child { margin-bottom: 0; }
+    .tech-row {
+      font-size: 11.5px; color: #475569; background: #f1f5f9; border-radius: 6px;
+      padding: 5px 8px; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .tech-row a { color: #1d4ed8; text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .more-wrap { text-align: center; margin-top: 14px; }
+    .btn-more {
+      border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; font-weight: 600;
+      padding: 7px 18px; border-radius: 999px; cursor: pointer;
+    }
+    .btn-more:hover { border-color: var(--primary); color: var(--primary); }
     #searchResults { margin-top: 12px; display: none; }
     .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px; }
   </style>
@@ -120,8 +140,8 @@
 
   <main class="container">
     <section class="hero">
-      <h1>看懂 5G-Advanced 与 6G 国际标准进展</h1>
-      <p>自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。无需安装软件，支持按「科普视角」快速浏览，也支持「专业视角」直达会议议程与官方 FTP 原文。</p>
+      <h1 id="heroTitle">看懂 5G-Advanced 与 6G 国际标准进展</h1>
+      <p id="heroDesc">自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。当前为「科普视角」，自动将英文动态转为中文大白话导读。</p>
       <div class="search-bar">
         <input id="globalSearch" type="text" placeholder="搜索会议、6G、AI/ML、NTN、RAN2 或科普词条..." oninput="runSearch(this.value)" />
       </div>
@@ -171,11 +191,14 @@
 
     <section id="news">
       <div class="sec-title">
-        <h2>3GPP 官方最新进展 <span class="tag" id="modeBadge">科普视角</span></h2>
+        <h2>3GPP 官方最新进展 <span class="tag" id="modeBadge">科普视角 · 中文导读</span></h2>
         <span class="meta" id="newsUpdated">加载中...</span>
       </div>
       <div class="card-grid" id="newsGrid">
         <div class="card"><div class="meta">正在加载 data/news.json...</div></div>
+      </div>
+      <div class="more-wrap" id="newsMoreWrap" style="display:none;">
+        <button type="button" class="btn-more" id="btnToggleNews" onclick="toggleShowAllNews()">展开全部新闻</button>
       </div>
     </section>
 
@@ -188,10 +211,10 @@
     const SCHEDULE_BASE = "https://yx-void.github.io/3GPPSchedule/";
     const TAG_CN = {
       "6G": "下一代通信 6G", "AI/ML": "人工智能", "NTN": "卫星通信",
-      "5G-A": "5G 升级版", "Rel-20": "6G 研究期", "XR": "扩展现实",
-      "Sensing": "通感一体", "Security": "安全与隐私", "3GPP": "标准动态"
+      "5G-A": "5G 升级版", "Rel-20": "6G 研究期", "Rel-19": "5G-A 增强",
+      "XR": "扩展现实", "Sensing": "通感一体", "Security": "安全与隐私", "3GPP": "标准动态"
     };
-    const STATE = { mode: "plain", news: [], releases: [], index: [], manifest: [], drawerKey: "" };
+    const STATE = { mode: "plain", showAllNews: false, news: [], releases: [], index: [], manifest: [], drawerKey: "" };
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -218,10 +241,20 @@
 
     function setMode(m) {
       STATE.mode = m;
-      document.getElementById("btnPlain").classList.toggle("active", m === "plain");
-      document.getElementById("btnTech").classList.toggle("active", m === "tech");
-      document.getElementById("modeBadge").textContent = m === "plain" ? "科普视角" : "专业视角";
+      const isTech = m === "tech";
+      document.body.classList.toggle("tech-mode", isTech);
+      document.getElementById("btnPlain").classList.toggle("active", !isTech);
+      document.getElementById("btnTech").classList.toggle("active", isTech);
+      document.getElementById("modeBadge").textContent = isTech ? "专业视角 · 规范与干货" : "科普视角 · 中文导读";
+      document.getElementById("heroDesc").textContent = isTech
+        ? "当前为「专业视角」：展示英文原题、冻结里程碑（Stage 3 / ASN.1）、涉及 TSG/WG/规范号及正文提炼的技术要点。"
+        : "自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。当前为「科普视角」，自动将英文动态转为中文大白话导读。";
       renderReleases();
+      renderNews();
+    }
+
+    function toggleShowAllNews() {
+      STATE.showAllNews = !STATE.showAllNews;
       renderNews();
     }
 
@@ -282,7 +315,7 @@
           : `${r.status} · Stage 3: ${r.stage3_freeze || "-"} · ASN.1: ${r.asn1_freeze || "-"}`;
         const href = r.guide_url || `guide.html#${r.id}`;
         const chips = !isPlain && (r.highlights || []).length
-          ? `<div class="tech-row">重点：${esc(r.highlights.join(" / "))}</div>`
+          ? `<div class="tech-row"><span>重点：${esc(r.highlights.join(" / "))}</span></div>`
           : "";
         return `<a class="card card-link" href="${esc(href)}">
           <div><span class="tag">${esc(r.code)}</span><span class="tag ${badgeCls}">${esc(r.status_cn || r.status)}</span><span class="meta">${esc(meta)}</span></div>
@@ -294,22 +327,46 @@
 
     function renderNews() {
       const box = document.getElementById("newsGrid");
+      const moreWrap = document.getElementById("newsMoreWrap");
+      const btnMore = document.getElementById("btnToggleNews");
       if (!STATE.news.length) {
         box.innerHTML = `<div class="card"><div class="meta">暂无已同步新闻，运行 <code>scripts/sync_3gpp_news.py</code> 后将自动填充。</div></div>`;
+        moreWrap.style.display = "none";
         return;
       }
-      box.innerHTML = STATE.news.slice(0, 9).map(n => {
-        const isPlain = STATE.mode === "plain";
-        const tags = (n.tags || ["3GPP"]).map(t => `<span class="tag">${esc(isPlain ? (TAG_CN[t] || t) : t)}</span>`).join("");
-        const sum = isPlain
-          ? (n.summary_plain || "通俗摘要待生成（配置 GEMINI_API_KEY 后自动补全），可点击标题查看官方动态。")
-          : (n.summary_tech || "尚未生成 AI 专业摘要，当前展示 3GPP 英文原文入口。");
-        const techExtra = !isPlain ? `<div class="tech-row">来源：3gpp.org · 日期：${esc(n.date || "未知")} · 标签：${esc((n.tags || []).join(" / "))}</div>` : "";
-        return `<div class="card">
-          <div>${tags}${isPlain ? "" : `<span class="meta">${esc(n.date || "")}</span>`}</div>
+      const isPlain = STATE.mode === "plain";
+      const list = STATE.showAllNews ? STATE.news : STATE.news.slice(0, 9);
+      moreWrap.style.display = STATE.news.length > 9 ? "block" : "none";
+      btnMore.textContent = STATE.showAllNews ? "收起新闻列表" : `展开全部 ${STATE.news.length} 条新闻`;
+
+      box.innerHTML = list.map(n => {
+        const tagsHtml = (n.tags || ["3GPP"]).map(t => `<span class="tag">${esc(isPlain ? (TAG_CN[t] || t) : t)}</span>`).join("");
+
+        if (isPlain) {
+          const displayTitle = n.title_cn || n.title;
+          const sum = n.summary_plain || "通俗解读正在同步中，点击标题查看 3GPP 官方动态。";
+          return `<div class="card news-card">
+            <div>${tagsHtml}${n.date ? `<span class="meta">${esc(n.date)}</span>` : ""}</div>
+            <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(displayTitle)}</a></h3>
+            <div class="summary">${esc(sum)}</div>
+          </div>`;
+        }
+
+        const refsHtml = (n.refs || []).map(r => `<span class="tag tag-ref">${esc(r)}</span>`).join("");
+        const sum = n.summary_tech || "尚未生成深度专业摘要，请点击右下角查看 3GPP 官方原文。";
+        const pts = (n.tech_points || []).length
+          ? `<ul class="tech-points">${n.tech_points.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>`
+          : "";
+        return `<div class="card news-card">
+          <div>${tagsHtml}${refsHtml}</div>
           <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
+          ${n.title_cn ? `<div class="sub-title">中文速览：${esc(n.title_cn)}</div>` : ""}
           <div class="summary">${esc(sum)}</div>
-          ${techExtra}
+          ${pts}
+          <div class="tech-row">
+            <span>发布：${esc(n.date || "3GPP 官网")} · 标签：${esc((n.tags || []).join(" / "))}</span>
+            <a href="${esc(n.url)}" target="_blank" rel="noopener">原文 →</a>
+          </div>
         </div>`;
       }).join("");
     }
