@@ -1,8 +1,21 @@
 {
-  "updated_at": "2026-12-22 17:51 (UTC+8)",
+  "updated_at": "2026-12-22 21:14 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
+    {
+      "title": "An interview with ATIS CEO - Susan Miller",
+      "url": "https://www.3gpp.org/news-events/3gpp-news/s-miller-interview",
+      "date": "2026-12-21",
+      "title_cn": "",
+      "summary_plain": "",
+      "summary_tech": "",
+      "tech_points": [],
+      "refs": [],
+      "tags": [
+        "3GPP"
+      ]
+    },
     {
       "title": "Normal Portal Services resumed",
       "url": "https://www.3gpp.org/news-events/3gpp-news/normal-portal-services-resumed",
@@ -19,7 +32,7 @@
     {
       "title": "Cold Calgary - Warm Debate & TSG Chair Interviews",
       "url": "https://www.3gpp.org/news-events/3gpp-news/calgary-videos",
-      "date": "",
+      "date": "2026-11-30",
       "title_cn": "3GPP冲刺5G升级版冻结，激辩6G起步方案",
       "summary_plain": "通信标准组织正稳步推进5G升级版定稿，同时就6G如何从5G平滑过渡展开关键博弈，为2027年全面启动6G标准铺路。",
       "summary_tech": "Rel-20 5G-A按计划推进，RAN1迎Stage 3冻结，RAN2/3/4于2027Q2冻结；6G研究进入收敛期，12月RAN#114将决断6G迁移锚点方案。",
@@ -288,19 +301,6 @@
       "title": "2025 Excellence rewarded at Working Groups",
       "url": "https://www.3gpp.org/news-events/3gpp-news/2025-awards",
       "date": "2026-02-19",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
-      "tags": [
-        "3GPP"
-      ]
-    },
-    {
-      "title": "Japan hosts TSGs#111 in Fukuoka",
-      "url": "https://www.3gpp.org/news-events/3gpp-news/fukuoka-march26",
-      "date": "2026-02-13",
       "title_cn": "",
       "summary_plain": "",
       "summary_tech": "",
