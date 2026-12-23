@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 21:14 (UTC+8)",
+  "updated_at": "2026-12-23 12:01 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
@@ -17,14 +17,45 @@
       ]
     },
     {
+      "title": "Progress at Boston plenaries",
+      "url": "https://www.3gpp.org/news-events/3gpp-news/boston-news3",
+      "date": "2026-12-21",
+      "title_cn": "3GPP推进5G收官，明确6G过渡与AI原则",
+      "summary_plain": "3GPP推进5G收官，并支持未来6G依托现有基站平滑升级，同时规定基础联网不依赖人工智能，确保网络演进既省成本又稳健。",
+      "summary_tech": "全会推进Rel-20于2027年初功能冻结；RAN#114新增Option 1迁移路径界定Rel-21 6G WI范围；SA明确基础连接不依赖新AI以指导SA2。",
+      "tech_points": [
+        "Rel-20作为5G最后一次重大更新，计划于2027年初实现功能冻结。",
+        "RAN#114新增Option 1补充MRSS复用NR，并明确6G跨频段组合。",
+        "SA明确基础连接不依赖新AI，可辅助运维意图；SA2研究拟2027年3月完成。"
+      ],
+      "refs": [
+        "Rel-20",
+        "Rel-21",
+        "TSG RAN#114",
+        "SA2"
+      ],
+      "tags": [
+        "6G",
+        "Rel-20"
+      ]
+    },
+    {
       "title": "Normal Portal Services resumed",
       "url": "https://www.3gpp.org/news-events/3gpp-news/normal-portal-services-resumed",
       "date": "2026-12-17",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "3GPP官网遭网络攻击中断后已全面恢复",
+      "summary_plain": "全球移动通信标准组织官网周一遭网络攻击，经技术团队抢修已于周四全面恢复，保障了全球通信研发协作的正常开展。",
+      "summary_tech": "3GPP Portal及ETSI服务周一遭DDoS攻击致性能与可用性下降，经ETSI ITC团队处置，周二缓解并于周四上午完全恢复，基础设施正持续监控中。",
+      "tech_points": [
+        "周一上午3GPP门户遭DDoS攻击，导致ETSI与3GPP服务可用性及性能受损。",
+        "ETSI ITC团队快速响应，周二大幅缓解攻击，周四上午完全消除影响。",
+        "当前服务已全面恢复，ETSI ITC团队正持续监控基础设施的稳定性与安全性。"
+      ],
+      "refs": [
+        "3GPP Portal",
+        "ETSI",
+        "ETSI ITC"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -78,11 +109,20 @@
       "title": "Working Group Reports to RAN Plenary #113",
       "url": "https://www.3gpp.org/news-events/3gpp-news/ran113-reports",
       "date": "2026-09-14",
-      "title_cn": "",
-      "summary_plain": "2026年9月14日，国际移动通信标准组织 3GPP 汇总发布了旗下各技术工作组向第 113 次无线接入网（RAN）全会提交的工作报告。这些报告介绍了全球移动通信无线接入技术标准的最新推进动态。",
-      "summary_tech": "本文汇总了各工作组（RAN WG）向 2026 年 9 月 14 日召开的 3GPP TSG RAN Plenary #113 提交的阶段性工作报告。报告集中反映了无线接入网相关 Release 下各技术方向的标准制定进展与重点议题状态。",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "5G增强稳步推进，6G无线技术取得关键突破",
+      "summary_plain": "通信标准组织正加速网络升级，5G卫星直连与通感一体等逐步落地，同时6G传输与信号设计获突破，将让未来上网更快、覆盖更广。",
+      "summary_tech": "RAN#113显示，RAN1的Rel-19规范已稳定并交CR审批，Rel-20多项SI/WI完成且6GR编码与SSB等获里程碑；RAN2的Rel-20与6G同步推进。",
+      "tech_points": [
+        "6GR在BG3编码、星座整形、高阶调制及SSB获进展；MRSS完成初步评估。",
+        "26Q3 Rel-19 RAN1规范稳定；ISAC等4项Rel-20课题已完成。",
+        "RAN2在Rel-20前维护CR减少，Rel-20与6G SI进展顺利。"
+      ],
+      "refs": [
+        "TSG RAN",
+        "RAN1",
+        "RAN2",
+        "Rel-20"
+      ],
       "tags": [
         "6G"
       ]
@@ -135,11 +175,20 @@
       "title": "3GPP Lifetime Achievement Award to Jacob John",
       "url": "https://www.3gpp.org/news-events/3gpp-news/jacob-john-award",
       "date": "2026-08-25",
-      "title_cn": "",
-      "summary_plain": "2026 年 8 月 25 日，全球移动通信标准组织 3GPP 宣布将终身成就奖授予 Jacob John，以表彰他在推动通信技术国际标准发展方面的长期重要贡献。由于当前仅提供新闻标题与链接而无法读取正文，具体获奖事迹需查看原文。",
-      "summary_tech": "3GPP 于 2026 年 8 月 25 日宣布向 Jacob John 授予 3GPP Lifetime Achievement Award，以认可其在 3GPP 标准化进程中的长期贡献。因无法访问链接获取正文，所涉具体 TSG/WG、Release 归属及技术贡献细节暂无法核实。",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "3GPP手机测试组功勋主席荣膺终身成就奖",
+      "summary_plain": "摩托罗拉专家雅各布·约翰深耕手机测试标准25年，卸任之际获最高荣誉。他让四代手机上市前质量有标可依，确保全球终端通信稳定。",
+      "summary_tech": "RAN5主席Jacob John卸任并获3GPP终身成就奖，高通Pradeep Gowda接任。其深耕四代UE一致性测试规范，协同GCF/PTCRB等认证体系。",
+      "tech_points": [
+        "2016年RAN5#68当选主席，履职11年创3GPP最长主席任期。",
+        "高通Pradeep Gowda在马斯特里赫特当选RAN5主席，任期两年。",
+        "深度参与四代UE一致性测试规范，衔接GCF、CTIA及PTCRB认证。"
+      ],
+      "refs": [
+        "TSG RAN",
+        "RAN5",
+        "GCF",
+        "PTCRB"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -234,11 +283,20 @@
       "title": "3GPP Plenaries in Singapore",
       "url": "https://www.3gpp.org/news-events/3gpp-news/tsg112",
       "date": "2026-06-11",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "全球通信全会批准6G初期时间表并推进5G升级",
+      "summary_plain": "全球通信专家在新加坡开会，确认5G增强版按计划推进，并首次敲定早期6G标准时间表，为未来更智能的天地一体网络铺平道路。",
+      "summary_tech": "TSGs#112批准TSG RAN TR 38.914及Rel-21早期6G规范时间表，确认Rel-20 5G-A各WI/SI如期推进与14项6G SI顺利开展。",
+      "tech_points": [
+        "Rel-20 5G-A所有WI/SI均按期推进，聚焦部署驱动型增强。",
+        "批准TSG RAN 6G场景需求研究TR 38.914及Rel-21早期时间表。",
+        "14项6G SI稳步推进，峰会探讨AI/ML、ISAC、NTN及安全等。"
+      ],
+      "refs": [
+        "Rel-20",
+        "Rel-21",
+        "TSG RAN",
+        "TR 38.914"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -288,19 +346,6 @@
       "title": "Singapore prepares for TSGs#112",
       "url": "https://www.3gpp.org/news-events/3gpp-news/singapore-1",
       "date": "2026-03-16",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
-      "tags": [
-        "3GPP"
-      ]
-    },
-    {
-      "title": "2025 Excellence rewarded at Working Groups",
-      "url": "https://www.3gpp.org/news-events/3gpp-news/2025-awards",
-      "date": "2026-02-19",
       "title_cn": "",
       "summary_plain": "",
       "summary_tech": "",
