@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 21:02 (UTC+8)",
+  "updated_at": "2026-12-24 12:06 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
@@ -305,11 +305,20 @@
       "title": "Timeline for Release 21",
       "url": "https://www.3gpp.org/news-events/3gpp-news/rel21-timeline",
       "date": "2026-06-10",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "首个6G国际标准定档，2028年底基本成型",
+      "summary_plain": "通信标准组织正式批准首个6G时间表，定于2028年底完成核心功能定稿。这让全球6G研发有了明确节点，为后续产业商用奠定基础。",
+      "summary_tech": "TSGs#112全会批准Rel-21时间表，定于2028年12月(TSGs#122)完成首个6G标准功能冻结，将指导各组开展特性优先级排序与资源匹配。",
+      "tech_points": [
+        "经RP-260868等文稿批准，Rel-21拟于2028年12月功能冻结。",
+        "TSG RAN 6G场景需求研究本周完成，TR 38.914将披露进展。",
+        "SA2 6G系统架构及RAN WG 6G无线研究均取得积极进展。"
+      ],
+      "refs": [
+        "Rel-21",
+        "TSG RAN",
+        "TR 38.914",
+        "SA2"
+      ],
       "tags": [
         "6G",
         "Rel-20"
@@ -333,11 +342,20 @@
       "title": "First study, new generation",
       "url": "https://www.3gpp.org/news-events/3gpp-news/fukuoka-tsg111",
       "date": "2026-03-23",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "6G首份需求研究获批，全域智能连接加速到来",
+      "summary_plain": "全球通信标准组织批准首份6G需求报告，并启动无线与核心网预研。未来6G将融合人工智能与感知，实现全域智能连接并降低建网成本。",
+      "summary_tech": "TSG#111批准SA 6G研究TR 22.870，RAN侧TR 38.914完成90%，CT启动多项核心网研究；跨TSG已对齐Rel-21，拟于#112公布首个6G规范时间表。",
+      "tech_points": [
+        "TSG SA批准TR 22.870，涵盖ISAC、AI及降本增效等6G用例需求。",
+        "RAN侧TR 38.914完成90%，支撑5G向6G迁移及IMT-2030输入。",
+        "CT启动6G核心网TR 29.840等及NAS研究，目标2027年9月结题。"
+      ],
+      "refs": [
+        "Rel-21",
+        "TR 22.870",
+        "TR 38.914",
+        "TSG CT"
+      ],
       "tags": [
         "6G"
       ]
