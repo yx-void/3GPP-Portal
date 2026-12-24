@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 12:06 (UTC+8)",
+  "updated_at": "2026-12-24 21:01 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
@@ -7,11 +7,19 @@
       "title": "An interview with ATIS CEO - Susan Miller",
       "url": "https://www.3gpp.org/news-events/3gpp-news/s-miller-interview",
       "date": "2026-12-21",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "专访北美标准组织总裁：共话通信协作与前沿安全",
+      "summary_plain": "北美通信标准负责人回顾了全球通信标准的携手历程，探讨如何更高效满足市场需求，并重点关注抗量子加密与人工智能安全等前沿方向。",
+      "summary_tech": "3GPP组织伙伴ATIS总裁回顾了1998年项目协议及北美办会价值，探讨3GPP高效响应市场需求的机制，并介绍了Next G Alliance在后量子密码及AI决策保障领域的进展。",
+      "tech_points": [
+        "2026年Q4北美WG与TSG全会后发布，11月18日于卡尔加里录制。",
+        "回顾1998年3GPP项目协议，强调OP在跨组织协调及政企沟通的作用。",
+        "聚焦Next G Alliance动态，涵盖后量子密码与AI决策保障议题。"
+      ],
+      "refs": [
+        "ATIS",
+        "TSG",
+        "Next G Alliance"
+      ],
       "tags": [
         "3GPP"
       ]
@@ -364,11 +372,20 @@
       "title": "Singapore prepares for TSGs#112",
       "url": "https://www.3gpp.org/news-events/3gpp-news/singapore-1",
       "date": "2026-03-16",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "全球通信标准大会6月首次落地新加坡",
+      "summary_plain": "制定全球移动通信规则的重要会议将于6月首次在新加坡举办。这将吸引东南亚地区更多企业参与未来通信标准制定，推动数字基建发展。",
+      "summary_tech": "3GPP TSGs#112全会将于6月8-12日在新加坡金沙会展中心举办。由是德科技联合IMDA主办，系首次在无OP直接参与下筹备，获MCC、MHPG及CCSA支持。",
+      "tech_points": [
+        "会议定于6月8-12日在新加坡滨海湾金沙举行，自2024年起筹备。",
+        "是德科技联合IMDA/SECB首次无OP直接参与承办，获MCC及CCSA协助。",
+        "旨在提升新加坡及周边标准参与度，周二晚将设社交与展示活动。"
+      ],
+      "refs": [
+        "TSGs#112",
+        "TSG RAN",
+        "MCC",
+        "CCSA"
+      ],
       "tags": [
         "3GPP"
       ]
