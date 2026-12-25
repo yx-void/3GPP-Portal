@@ -1,0 +1,1089 @@
+{
+  "updated_at": "2026-12-25 15:58 (UTC+8)",
+  "version": "1.0",
+  "min_release": "Rel-17",
+  "total_domains": 13,
+  "domains": [
+    {
+      "id": "6g-foundation",
+      "name_cn": "6G 基础架构与空口研究",
+      "name_en": "6G Foundation & Radio",
+      "group": "6G 演进",
+      "color": "#4f46e5",
+      "description": "涵盖 IMT-2030 场景与 KPI、Rel-20 6G Radio/Architecture/Security/OAM/Media 研究及 Rel-21 6G 首批规范立项。",
+      "wi_count": 47,
+      "active_wi_count": 29,
+      "spec_count": 47,
+      "releases": {
+        "Rel-21": 1,
+        "Rel-20": 29,
+        "Rel-19": 1,
+        "Rel-18": 7,
+        "Rel-17": 9
+      },
+      "top_wgs": [
+        {
+          "wg": "RAN4",
+          "count": 13
+        },
+        {
+          "wg": "CT4",
+          "count": 4
+        },
+        {
+          "wg": "SA6",
+          "count": 3
+        },
+        {
+          "wg": "SA3",
+          "count": 3
+        },
+        {
+          "wg": "CT1",
+          "count": 3
+        },
+        {
+          "wg": "CT3",
+          "count": 3
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 7
+        },
+        {
+          "org": "Nokia",
+          "count": 6
+        },
+        {
+          "org": "ZTE",
+          "count": 5
+        },
+        {
+          "org": "China Mobile",
+          "count": 4
+        },
+        {
+          "org": "China Telecom",
+          "count": 3
+        },
+        {
+          "org": "NTT DOCOMO",
+          "count": 2
+        }
+      ],
+      "sample_specs": [
+        "21.802",
+        "22.101",
+        "22.137",
+        "22.156",
+        "22.173",
+        "22.228",
+        "22.270",
+        "22.870",
+        "23.801-01",
+        "23.801-02",
+        "23.801-04",
+        "23.801-05"
+      ]
+    },
+    {
+      "id": "ran-cn-sbi",
+      "name_cn": "RAN-CN 服务化接口与无线架构",
+      "name_en": "RAN-CN SBI & RAN Architecture",
+      "group": "架构与接口",
+      "color": "#0284c7",
+      "description": "无线接入网架构演进、RAN-CN 服务化接口（SBI）、CU/DU 切分、NG/Xn/F1/E1 接口、多连接（MR-DC）与网络共享。",
+      "wi_count": 173,
+      "active_wi_count": 21,
+      "spec_count": 187,
+      "releases": {
+        "Rel-20": 24,
+        "Rel-19": 40,
+        "Rel-18": 59,
+        "Rel-17": 50
+      },
+      "top_wgs": [
+        {
+          "wg": "RAN4",
+          "count": 38
+        },
+        {
+          "wg": "SA5",
+          "count": 22
+        },
+        {
+          "wg": "CT4",
+          "count": 13
+        },
+        {
+          "wg": "RAN3",
+          "count": 13
+        },
+        {
+          "wg": "RAN5",
+          "count": 11
+        },
+        {
+          "wg": "CT3",
+          "count": 6
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "China Unicom",
+          "count": 27
+        },
+        {
+          "org": "Huawei",
+          "count": 21
+        },
+        {
+          "org": "ZTE",
+          "count": 19
+        },
+        {
+          "org": "Ericsson",
+          "count": 16
+        },
+        {
+          "org": "China Mobile",
+          "count": 16
+        },
+        {
+          "org": "China Telecom",
+          "count": 11
+        }
+      ],
+      "sample_specs": [
+        "22.261",
+        "22.851",
+        "23.040",
+        "23.041",
+        "23.501",
+        "23.502",
+        "23.503",
+        "23.540",
+        "23.682",
+        "24.501",
+        "24.542",
+        "24.543"
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "name_cn": "AI/ML 空口、数据采集与网络智能",
+      "name_en": "AI/ML Air Interface & Network Intelligence",
+      "group": "智能内生",
+      "color": "#7c3aed",
+      "description": "AI/ML 空口增强（CSI/波束/定位/移动性）、模型生命周期管理（LCM）、网络侧数据采集与传输框架、NWDAF 与智能自治。",
+      "wi_count": 125,
+      "active_wi_count": 30,
+      "spec_count": 97,
+      "releases": {
+        "Rel-20": 46,
+        "Rel-19": 44,
+        "Rel-18": 26,
+        "Rel-17": 9
+      },
+      "top_wgs": [
+        {
+          "wg": "SA5",
+          "count": 24
+        },
+        {
+          "wg": "SA2",
+          "count": 12
+        },
+        {
+          "wg": "RAN3",
+          "count": 11
+        },
+        {
+          "wg": "SA3",
+          "count": 8
+        },
+        {
+          "wg": "CT3",
+          "count": 7
+        },
+        {
+          "wg": "SA6",
+          "count": 6
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "OPPO",
+          "count": 14
+        },
+        {
+          "org": "China Mobile",
+          "count": 14
+        },
+        {
+          "org": "Lenovo",
+          "count": 11
+        },
+        {
+          "org": "Huawei",
+          "count": 10
+        },
+        {
+          "org": "ZTE",
+          "count": 9
+        },
+        {
+          "org": "Ericsson",
+          "count": 9
+        }
+      ],
+      "sample_specs": [
+        "22.173",
+        "22.261",
+        "22.874",
+        "22.875",
+        "22.876",
+        "23.256",
+        "23.273",
+        "23.288",
+        "23.401",
+        "23.434",
+        "23.436",
+        "23.482"
+      ]
+    },
+    {
+      "id": "isac-sensing",
+      "name_cn": "通感一体（ISAC）",
+      "name_en": "Integrated Sensing & Communication",
+      "group": "6G 演进",
+      "color": "#0d9488",
+      "description": "无线通信与环境感知融合（ISAC）、感知信道建模、感知架构与非连接类（Non-connectivity）服务支持。",
+      "wi_count": 29,
+      "active_wi_count": 13,
+      "spec_count": 42,
+      "releases": {
+        "Rel-20": 21,
+        "Rel-19": 3,
+        "Rel-18": 5
+      },
+      "top_wgs": [
+        {
+          "wg": "SA5",
+          "count": 4
+        },
+        {
+          "wg": "SA1",
+          "count": 4
+        },
+        {
+          "wg": "SA6",
+          "count": 3
+        },
+        {
+          "wg": "SA2",
+          "count": 2
+        },
+        {
+          "wg": "SA3",
+          "count": 2
+        },
+        {
+          "wg": "RAN1",
+          "count": 2
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Xiaomi",
+          "count": 9
+        },
+        {
+          "org": "Deutsche Telekom",
+          "count": 7
+        },
+        {
+          "org": "China Mobile",
+          "count": 5
+        },
+        {
+          "org": "China Unicom",
+          "count": 2
+        },
+        {
+          "org": "China Telecom",
+          "count": 2
+        },
+        {
+          "org": "ZTE",
+          "count": 1
+        }
+      ],
+      "sample_specs": [
+        "22.011",
+        "22.137",
+        "22.261",
+        "22.837",
+        "23.122",
+        "23.255",
+        "23.286",
+        "23.434",
+        "23.436",
+        "23.437",
+        "23.501",
+        "23.502"
+      ]
+    },
+    {
+      "id": "ntn-satellite",
+      "name_cn": "NTN 非地面网络与卫星通信",
+      "name_en": "NTN & Satellite Communications",
+      "group": "泛在连接",
+      "color": "#2563eb",
+      "description": "NR-NTN、IoT-NTN、手机直连卫星、TN-NTN 协同切换、星上再生载荷、GNSS 弹性运行与空天地一体化。",
+      "wi_count": 223,
+      "active_wi_count": 42,
+      "spec_count": 114,
+      "releases": {
+        "Rel-20": 54,
+        "Rel-19": 82,
+        "Rel-18": 52,
+        "Rel-17": 35
+      },
+      "top_wgs": [
+        {
+          "wg": "RAN4",
+          "count": 48
+        },
+        {
+          "wg": "RAN5",
+          "count": 18
+        },
+        {
+          "wg": "SA5",
+          "count": 16
+        },
+        {
+          "wg": "SA2",
+          "count": 15
+        },
+        {
+          "wg": "RAN2",
+          "count": 14
+        },
+        {
+          "wg": "SA1",
+          "count": 12
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "CATT",
+          "count": 34
+        },
+        {
+          "org": "MediaTek",
+          "count": 33
+        },
+        {
+          "org": "Thales",
+          "count": 25
+        },
+        {
+          "org": "Qualcomm",
+          "count": 24
+        },
+        {
+          "org": "China Mobile",
+          "count": 15
+        },
+        {
+          "org": "China Unicom",
+          "count": 11
+        }
+      ],
+      "sample_specs": [
+        "22.125",
+        "22.153",
+        "22.261",
+        "22.844",
+        "22.887",
+        "23.008",
+        "23.041",
+        "23.122",
+        "23.167",
+        "23.203",
+        "23.228",
+        "23.255"
+      ]
+    },
+    {
+      "id": "xr-low-latency",
+      "name_cn": "XR、多媒体与确定性低时延",
+      "name_en": "XR, Media & Deterministic Low Latency",
+      "group": "增强业务",
+      "color": "#db2777",
+      "description": "扩展现实（XR）、云游戏、PDU Set 感知调度、时间敏感网络（TSN/DetNet）、L4S 低时延与沉浸式编解码（IVAS）。",
+      "wi_count": 214,
+      "active_wi_count": 32,
+      "spec_count": 194,
+      "releases": {
+        "Rel-20": 47,
+        "Rel-19": 47,
+        "Rel-18": 84,
+        "Rel-17": 36
+      },
+      "top_wgs": [
+        {
+          "wg": "SA4",
+          "count": 61
+        },
+        {
+          "wg": "SA2",
+          "count": 16
+        },
+        {
+          "wg": "RAN2",
+          "count": 12
+        },
+        {
+          "wg": "CT1",
+          "count": 12
+        },
+        {
+          "wg": "CT4",
+          "count": 12
+        },
+        {
+          "wg": "SA5",
+          "count": 12
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Nokia",
+          "count": 35
+        },
+        {
+          "org": "Huawei",
+          "count": 33
+        },
+        {
+          "org": "China Mobile",
+          "count": 31
+        },
+        {
+          "org": "Qualcomm",
+          "count": 24
+        },
+        {
+          "org": "Ericsson",
+          "count": 10
+        },
+        {
+          "org": "EBU",
+          "count": 8
+        }
+      ],
+      "sample_specs": [
+        "22.104",
+        "22.153",
+        "22.173",
+        "22.261",
+        "22.826",
+        "22.873",
+        "22.953",
+        "23.003",
+        "23.247",
+        "23.273",
+        "23.287",
+        "23.289"
+      ]
+    },
+    {
+      "id": "iot-vertical",
+      "name_cn": "Ambient IoT、RedCap 与垂直行业",
+      "name_en": "Ambient IoT, RedCap & Verticals",
+      "group": "泛在连接",
+      "color": "#d97706",
+      "description": "环境物联网（Ambient IoT）、轻量化终端（RedCap/eRedCap）、车联网（V2X/Sidelink）、无人机（UAV）、铁路（FRMCS）与应急通信（MCX）。",
+      "wi_count": 447,
+      "active_wi_count": 79,
+      "spec_count": 248,
+      "releases": {
+        "Rel-21": 2,
+        "Rel-20": 76,
+        "Rel-19": 100,
+        "Rel-18": 143,
+        "Rel-17": 126
+      },
+      "top_wgs": [
+        {
+          "wg": "SA6",
+          "count": 40
+        },
+        {
+          "wg": "SA2",
+          "count": 39
+        },
+        {
+          "wg": "CT1",
+          "count": 39
+        },
+        {
+          "wg": "SA3",
+          "count": 35
+        },
+        {
+          "wg": "RAN4",
+          "count": 35
+        },
+        {
+          "wg": "RAN5",
+          "count": 31
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 54
+        },
+        {
+          "org": "Ericsson",
+          "count": 47
+        },
+        {
+          "org": "CATT",
+          "count": 39
+        },
+        {
+          "org": "Nokia",
+          "count": 35
+        },
+        {
+          "org": "MediaTek",
+          "count": 33
+        },
+        {
+          "org": "China Mobile",
+          "count": 26
+        }
+      ],
+      "sample_specs": [
+        "22.101",
+        "22.104",
+        "22.125",
+        "22.179",
+        "22.228",
+        "22.261",
+        "22.280",
+        "22.281",
+        "22.282",
+        "22.289",
+        "22.840",
+        "22.848"
+      ]
+    },
+    {
+      "id": "phy-mimo-mobility",
+      "name_cn": "空口增强、MIMO、双工、定位与节能",
+      "name_en": "Air Interface, MIMO, Duplex, Positioning & NES",
+      "group": "空口演进",
+      "color": "#059669",
+      "description": "子带全双工（SBFD）、MIMO 演进、智能超表面（RIS）、L1/L2 触发移动性（LTM）、高精度定位、网络节能（NES）与唤醒信号（LP-WUS）。",
+      "wi_count": 433,
+      "active_wi_count": 88,
+      "spec_count": 191,
+      "releases": {
+        "Rel-20": 79,
+        "Rel-19": 106,
+        "Rel-18": 132,
+        "Rel-17": 116
+      },
+      "top_wgs": [
+        {
+          "wg": "RAN4",
+          "count": 122
+        },
+        {
+          "wg": "RAN5",
+          "count": 44
+        },
+        {
+          "wg": "RAN1",
+          "count": 32
+        },
+        {
+          "wg": "SA2",
+          "count": 18
+        },
+        {
+          "wg": "RAN2",
+          "count": 17
+        },
+        {
+          "wg": "SA3",
+          "count": 14
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 62
+        },
+        {
+          "org": "Ericsson",
+          "count": 46
+        },
+        {
+          "org": "China Telecom",
+          "count": 45
+        },
+        {
+          "org": "China Mobile",
+          "count": 25
+        },
+        {
+          "org": "Qualcomm",
+          "count": 24
+        },
+        {
+          "org": "Samsung",
+          "count": 22
+        }
+      ],
+      "sample_specs": [
+        "22.104",
+        "22.125",
+        "22.261",
+        "22.874",
+        "23.255",
+        "23.273",
+        "23.288",
+        "23.289",
+        "23.401",
+        "23.434",
+        "23.435",
+        "23.436"
+      ]
+    },
+    {
+      "id": "core-service-edge",
+      "name_cn": "核心网、业务使能与边缘计算",
+      "name_en": "5GC, Service Enablers & Edge",
+      "group": "核心网与业务",
+      "color": "#0891b2",
+      "description": "5GC 系统架构演进、SBA 服务化核心网、边缘计算（EDGEAPP/SEAL）、能力开放（CAPIF/NEF）、网络切片、漫游与 IMS/语音。",
+      "wi_count": 938,
+      "active_wi_count": 109,
+      "spec_count": 433,
+      "releases": {
+        "Rel-20": 210,
+        "Rel-19": 253,
+        "Rel-18": 279,
+        "Rel-17": 196
+      },
+      "top_wgs": [
+        {
+          "wg": "SA2",
+          "count": 142
+        },
+        {
+          "wg": "CT1",
+          "count": 104
+        },
+        {
+          "wg": "CT3",
+          "count": 98
+        },
+        {
+          "wg": "SA5",
+          "count": 89
+        },
+        {
+          "wg": "CT4",
+          "count": 81
+        },
+        {
+          "wg": "SA6",
+          "count": 76
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 114
+        },
+        {
+          "org": "China Mobile",
+          "count": 106
+        },
+        {
+          "org": "Ericsson",
+          "count": 91
+        },
+        {
+          "org": "Nokia",
+          "count": 82
+        },
+        {
+          "org": "CATT",
+          "count": 70
+        },
+        {
+          "org": "China Telecom",
+          "count": 64
+        }
+      ],
+      "sample_specs": [
+        "22.011",
+        "22.101",
+        "22.104",
+        "22.153",
+        "22.173",
+        "22.201",
+        "22.228",
+        "22.261",
+        "22.844",
+        "22.859",
+        "22.867",
+        "22.873"
+      ]
+    },
+    {
+      "id": "security-privacy",
+      "name_cn": "安全、隐私与合法监听",
+      "name_en": "Security, Privacy & Lawful Interception",
+      "group": "安全与运维",
+      "color": "#dc2626",
+      "description": "5G-A/6G 安全架构、认证与密钥管理（AKMA）、后量子密码（PQC）、隐私保护、安全保障规范（SCAS）与合法监听（LI）。",
+      "wi_count": 262,
+      "active_wi_count": 33,
+      "spec_count": 200,
+      "releases": {
+        "Rel-20": 57,
+        "Rel-19": 59,
+        "Rel-18": 72,
+        "Rel-17": 74
+      },
+      "top_wgs": [
+        {
+          "wg": "SA3",
+          "count": 199
+        },
+        {
+          "wg": "SA3-LI",
+          "count": 6
+        },
+        {
+          "wg": "CT6",
+          "count": 6
+        },
+        {
+          "wg": "CT1",
+          "count": 5
+        },
+        {
+          "wg": "SA1",
+          "count": 5
+        },
+        {
+          "wg": "SA2",
+          "count": 5
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 38
+        },
+        {
+          "org": "China Mobile",
+          "count": 24
+        },
+        {
+          "org": "Ericsson",
+          "count": 24
+        },
+        {
+          "org": "Nokia",
+          "count": 18
+        },
+        {
+          "org": "China Telecom",
+          "count": 12
+        },
+        {
+          "org": "Qualcomm",
+          "count": 12
+        }
+      ],
+      "sample_specs": [
+        "22.101",
+        "22.261",
+        "22.278",
+        "23.304",
+        "23.367",
+        "23.369",
+        "23.501",
+        "23.502",
+        "23.700-14",
+        "23.700-32",
+        "23.761",
+        "23.774"
+      ]
+    },
+    {
+      "id": "oam-management",
+      "name_cn": "网络运维、自治与编排（OAM）",
+      "name_en": "OAM, Orchestration & Autonomous Networks",
+      "group": "安全与运维",
+      "color": "#ea580c",
+      "description": "网络管理与编排（OAM）、意图驱动管理（Intent-driven）、自治网络分级、MDT/SON、切片运维与能耗KPI度量。",
+      "wi_count": 354,
+      "active_wi_count": 41,
+      "spec_count": 255,
+      "releases": {
+        "Rel-20": 88,
+        "Rel-19": 101,
+        "Rel-18": 105,
+        "Rel-17": 60
+      },
+      "top_wgs": [
+        {
+          "wg": "SA5",
+          "count": 216
+        },
+        {
+          "wg": "SA3",
+          "count": 25
+        },
+        {
+          "wg": "SA2",
+          "count": 17
+        },
+        {
+          "wg": "RAN4",
+          "count": 13
+        },
+        {
+          "wg": "SA1",
+          "count": 10
+        },
+        {
+          "wg": "CT3",
+          "count": 8
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 56
+        },
+        {
+          "org": "Nokia",
+          "count": 40
+        },
+        {
+          "org": "Ericsson",
+          "count": 40
+        },
+        {
+          "org": "China Mobile",
+          "count": 39
+        },
+        {
+          "org": "China Telecom",
+          "count": 34
+        },
+        {
+          "org": "China Unicom",
+          "count": 27
+        }
+      ],
+      "sample_specs": [
+        "22.261",
+        "22.859",
+        "22.874",
+        "22.877",
+        "22.882",
+        "22.883",
+        "23.247",
+        "23.273",
+        "23.287",
+        "23.304",
+        "23.501",
+        "23.502"
+      ]
+    },
+    {
+      "id": "spectrum-rf-test",
+      "name_cn": "频谱、射频、RRM 与一致性测试",
+      "name_en": "Spectrum, RF, RRM & Conformance Testing",
+      "group": "频谱与测试",
+      "color": "#64748b",
+      "description": "新频段引入（FR1/FR2/FR3/Upper 6GHz）、载波聚合与双连接组合（Band Combo）、基站/终端射频与 RRM 要求、RAN5 协议与射频一致性测试。",
+      "wi_count": 685,
+      "active_wi_count": 140,
+      "spec_count": 118,
+      "releases": {
+        "Rel-20": 63,
+        "Rel-19": 137,
+        "Rel-18": 247,
+        "Rel-17": 238
+      },
+      "top_wgs": [
+        {
+          "wg": "RAN4",
+          "count": 324
+        },
+        {
+          "wg": "RAN5",
+          "count": 163
+        },
+        {
+          "wg": "RAN1",
+          "count": 10
+        },
+        {
+          "wg": "CT6",
+          "count": 8
+        },
+        {
+          "wg": "RAN3",
+          "count": 4
+        },
+        {
+          "wg": "SA6",
+          "count": 2
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "Huawei",
+          "count": 107
+        },
+        {
+          "org": "Ericsson",
+          "count": 72
+        },
+        {
+          "org": "China Mobile",
+          "count": 60
+        },
+        {
+          "org": "China Telecom",
+          "count": 54
+        },
+        {
+          "org": "Nokia",
+          "count": 43
+        },
+        {
+          "org": "Qualcomm",
+          "count": 37
+        }
+      ],
+      "sample_specs": [
+        "23.255",
+        "23.286",
+        "23.434",
+        "23.436",
+        "23.437",
+        "23.700-15",
+        "24.257",
+        "24.486",
+        "24.550",
+        "26.119",
+        "26.130",
+        "26.131"
+      ]
+    },
+    {
+      "id": "general-standards",
+      "name_cn": "通用标准维护与专项",
+      "name_en": "General Standards & Maintenance",
+      "group": "其他",
+      "color": "#475569",
+      "description": "协议维护、术语协调、跨版本通用架构与未归入单一细分赛道的专项课题。",
+      "wi_count": 386,
+      "active_wi_count": 33,
+      "spec_count": 252,
+      "releases": {
+        "Rel-21": 3,
+        "Rel-20": 42,
+        "Rel-19": 73,
+        "Rel-18": 100,
+        "Rel-17": 168
+      },
+      "top_wgs": [
+        {
+          "wg": "SA1",
+          "count": 59
+        },
+        {
+          "wg": "RAN4",
+          "count": 56
+        },
+        {
+          "wg": "CT1",
+          "count": 48
+        },
+        {
+          "wg": "CT4",
+          "count": 46
+        },
+        {
+          "wg": "CT3",
+          "count": 45
+        },
+        {
+          "wg": "SA2",
+          "count": 23
+        }
+      ],
+      "top_orgs": [
+        {
+          "org": "China Mobile",
+          "count": 60
+        },
+        {
+          "org": "Ericsson",
+          "count": 38
+        },
+        {
+          "org": "Huawei",
+          "count": 28
+        },
+        {
+          "org": "Nokia",
+          "count": 24
+        },
+        {
+          "org": "InterDigital",
+          "count": 21
+        },
+        {
+          "org": "NTT DOCOMO",
+          "count": 20
+        }
+      ],
+      "sample_specs": [
+        "21.919",
+        "22.011",
+        "22.101",
+        "22.104",
+        "22.125",
+        "22.153",
+        "22.156",
+        "22.173",
+        "22.179",
+        "22.261",
+        "22.268",
+        "22.280"
+      ]
+    }
+  ]
+}
