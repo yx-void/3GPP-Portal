@@ -3,482 +3,2507 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3GPP Intelligence Portal — 会议日程、进展汇总与开放科普</title>
+  <title>3GPP Intelligence Portal — 标准立项、规范族谱与技术图谱数据库</title>
   <style>
     :root {
-      --bg: #f4f6f9; --card: #ffffff; --primary: #1a73e8; --border: #e2e8f0;
-      --text: #1e293b; --muted: #64748b; --navy: #0f172a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-alt: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
-    body.tech-mode { --bg: #eef2f7; }
-    header.nav {
-      background: var(--navy); color: #fff; padding: 0 20px; height: 54px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(15,23,42,.2);
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
     }
-    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; white-space: nowrap; color: #fff; text-decoration: none; }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-links a {
-      color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600;
-      padding: 6px 11px; border-radius: 7px; transition: all .15s;
+
+    /* ===== Top Header ===== */
+    header.topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .28);
     }
-    .nav-links a:hover, .nav-links a.active { background: rgba(56,189,248,.18); color: #fff; }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 16px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15.5px;
+      white-space: nowrap;
+      letter-spacing: -.2px;
+    }
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, .22);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, .35);
+      font-family: var(--mono);
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .14s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+    .tab-btn.active { background: #1d4ed8; color: #fff; box-shadow: 0 1px 4px rgba(29, 78, 216, .45); }
+    .tab-cnt {
+      font-size: 10.5px;
+      font-family: var(--mono);
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      color: #e2e8f0;
+    }
+    .tab-btn.active .tab-cnt { background: rgba(255, 255, 255, .24); color: #fff; }
+
+    .global-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 390px;
+      margin-left: auto;
+    }
+    .global-search-wrap input {
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0 54px 0 12px;
+      font-size: 12.5px;
+      outline: none;
+      transition: all .15s;
+    }
+    .global-search-wrap input::placeholder { color: #94a3b8; }
+    .global-search-wrap input:focus {
+      border-color: #60a5fa;
+      background: #0f172a;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, .25);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10.5px;
+      font-family: var(--mono);
+      color: #94a3b8;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+    .search-dropdown {
+      display: none;
+      position: absolute;
+      top: 40px;
+      right: 0;
+      width: min(560px, 92vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, .26);
+      z-index: 300;
+    }
+    .search-dropdown.open { display: block; }
+    .sd-head {
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sd-item {
+      display: block;
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .sd-item:hover { background: #eff6ff; }
+    .sd-item-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+    .sd-title { font-weight: 700; font-size: 12.8px; color: var(--navy); }
+    .sd-meta { font-size: 11.5px; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .ext-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      transition: all .14s;
+    }
+    .ext-link:hover { color: #fff; border-color: #60a5fa; background: rgba(96, 165, 250, .14); }
     .mode-switch {
-      display: inline-flex; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 2px;
+      display: inline-flex;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 2px;
     }
     .mode-switch button {
-      border: none; background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .mode-switch button.active { background: #1a73e8; color: #fff; }
-    .container { max-width: 1180px; margin: 18px auto; padding: 0 16px 48px; }
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff; border-radius: 14px; padding: 28px 26px; margin-bottom: 18px;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: 24px; }
-    .hero p { margin: 0 0 16px; color: #cbd5e1; font-size: 14px; line-height: 1.6; max-width: 780px; }
-    .search-bar { display: flex; gap: 8px; max-width: 680px; }
-    .search-bar input {
-      flex: 1; height: 42px; border-radius: 9px; border: none; padding: 0 14px;
-      font-size: 14px; outline: none; box-shadow: 0 4px 14px rgba(0,0,0,.18);
-    }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
-      cursor: pointer; transition: all .15s; text-align: left; font-family: inherit; width: 100%;
-    }
-    .stat-card:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(26,115,232,.10); transform: translateY(-1px); }
-    .stat-card.active { border-color: var(--primary); background: #f8fbff; box-shadow: 0 0 0 2px rgba(26,115,232,.18); }
-    .stat-card .num { font-size: 24px; font-weight: 800; color: var(--primary); }
-    .stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .stat-card .hint { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+    .mode-switch button.active { background: #2563eb; color: #fff; }
 
-    #meetingDrawer {
-      display: none; background: var(--card); border: 1px solid #bfdbfe; border-radius: 10px;
-      padding: 14px 16px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(15,23,42,.06);
+    /* ===== Main Container & KPI Strip ===== */
+    main.workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
     }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .drawer-head h3 { margin: 0; font-size: 14.5px; color: var(--navy); }
-    .drawer-close {
-      border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 6px;
-      padding: 3px 9px; font-size: 12px; cursor: pointer;
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .drawer-close:hover { background: #f1f5f9; }
-    .mt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 9px; }
-    .mt-item {
-      display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: inherit;
-      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #f8fafc;
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all .14s;
+      text-align: left;
+      font-family: inherit;
+    }
+    .kpi-card:hover { border-color: #93c5fd; box-shadow: 0 3px 10px rgba(29, 78, 216, .08); transform: translateY(-1px); }
+    .kpi-card.active { border-color: var(--primary); background: #f8fbff; box-shadow: 0 0 0 1px rgba(29, 78, 216, .2); }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 21px; font-weight: 800; color: var(--navy); font-family: var(--mono); line-height: 1.2; margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ===== Shared Toolbar / Filter Bar ===== */
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+    }
+    .filter-bar {
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .f-input, .f-select {
+      height: 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      font-size: 12.5px;
+      padding: 0 9px;
+      outline: none;
+      font-family: inherit;
+    }
+    .f-input { min-width: 220px; flex: 1; max-width: 340px; }
+    .f-select { max-width: 215px; cursor: pointer; }
+    .f-input:focus, .f-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, .14); }
+    .f-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .f-check:hover { border-color: #93c5fd; }
+    .btn {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      white-space: nowrap;
       transition: all .12s;
     }
-    .mt-item:hover { border-color: var(--primary); background: #eff6ff; }
-    .mt-item .mt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .mt-item .mt-code { font-weight: 700; font-size: 13.5px; color: var(--navy); }
-    .mt-item .mt-meta { font-size: 11.5px; color: var(--muted); }
+    .btn:hover { border-color: var(--primary); color: var(--primary); background: #f8fbff; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1e40af; border-color: #1e40af; color: #fff; }
+    .btn-sm { height: 26px; font-size: 11.5px; padding: 0 8px; }
 
-    .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; gap: 10px; flex-wrap: wrap; }
-    .sec-title h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
-
-    /* Release 卡片区保持等高对齐；新闻卡片区按内容顶部对齐，避免短卡片被拉出大段留白 */
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; align-items: stretch; }
-    #newsGrid { align-items: start; }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
-      display: flex; flex-direction: column; gap: 7px;
+    .status-bar {
+      padding: 8px 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .card.news-card { min-height: 148px; }
-    body.tech-mode .card.news-card { border-top: 3px solid #1e3a8a; min-height: 168px; }
-    .card.news-card.is-pending { background: #fafbfc; }
-    a.card-link { text-decoration: none; color: inherit; transition: all .15s; }
-    a.card-link:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(26,115,232,.09); transform: translateY(-1px); }
-    .card h3 { margin: 0; font-size: 15px; line-height: 1.45; }
-    .card h3 a { color: var(--navy); text-decoration: none; }
-    .card h3 a:hover { color: var(--primary); }
-    .sub-title { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .status-bar strong { color: var(--navy); }
+    .quick-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-2);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .q-chip:hover, .q-chip.active { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); font-weight: 700; }
+
+    /* ===== High-Density Data Table ===== */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.db-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    table.db-table thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      user-select: none;
+    }
+    table.db-table thead th.sortable { cursor: pointer; }
+    table.db-table thead th.sortable:hover { color: var(--primary); background: #eff6ff; }
+    table.db-table tbody tr {
+      border-bottom: 1px solid #eef2f6;
+      transition: background .1s;
+      cursor: pointer;
+    }
+    table.db-table tbody tr:hover { background: #f8fbff; }
+    table.db-table tbody td {
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    .star-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 15px;
+      color: #cbd5e1;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .star-btn:hover { color: #f59e0b; }
+    .star-btn.starred { color: #f59e0b; }
+
+    .mono-code { font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--navy); }
+    .sub-line { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .title-cell { min-width: 250px; max-width: 440px; }
+    .wi-title { font-weight: 600; color: var(--navy); line-height: 1.4; }
+
+    /* Tags & Badges */
     .tag {
-      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
-      border-radius: 999px; background: #eff6ff; color: #1d4ed8; margin-right: 4px; margin-bottom: 2px;
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin: 0 3px 3px 0;
+      white-space: nowrap;
+      line-height: 1.35;
     }
-    .tag-ref { background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
-    .tag-pending { background: #fef3c7; color: #92400e; font-weight: 600; }
-    .tag-live { background: #dcfce7; color: #15803d; }
+    .tag-rel { background: #0f172a; color: #f8fafc; font-family: var(--mono); }
+    .tag-rel-21 { background: #4338ca; color: #fff; font-family: var(--mono); }
+    .tag-rel-20 { background: #1d4ed8; color: #fff; font-family: var(--mono); }
+    .tag-rel-19 { background: #0369a1; color: #fff; font-family: var(--mono); }
+    .tag-rel-18 { background: #0f766e; color: #fff; font-family: var(--mono); }
+    .tag-si { background: #f3e8ff; color: #7e22ce; }
+    .tag-wi { background: #dbeafe; color: #1d4ed8; }
+    .tag-feat { background: #fef3c7; color: #b45309; }
+    .tag-ts { background: #dbeafe; color: #1e40af; font-family: var(--mono); }
+    .tag-tr { background: #ede9fe; color: #6d28d9; font-family: var(--mono); }
+    .tag-wg { background: #f1f5f9; color: #334155; font-family: var(--mono); border: 1px solid #e2e8f0; }
+    .tag-wg-lead { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .tag-spec {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-family: var(--mono);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tag-spec:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; }
+    .tag-mt {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-family: var(--mono);
+      text-decoration: none;
+    }
+    .tag-mt:hover { background: #d1fae5; }
+    .tag-dom {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+    .tag-live { background: var(--green-bg); color: var(--green); }
     .tag-up { background: #dbeafe; color: #1d4ed8; }
     .tag-end { background: #f1f5f9; color: #475569; }
-    .meta { font-size: 12px; color: var(--muted); }
-    .summary { font-size: 13px; color: #334155; line-height: 1.58; }
+    .tag-pending { background: var(--amber-bg); color: var(--amber); }
 
-    /* 专业要点块：默认展示紧凑要点；超长时支持一键展开/收起，保持页面视觉节奏 */
+    /* Progress Bar */
+    .prog-wrap { min-width: 78px; }
+    .prog-top { display: flex; justify-content: space-between; font-size: 11px; font-family: var(--mono); margin-bottom: 3px; }
+    .prog-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: #2563eb; }
+    .prog-fill.done { background: #16a34a; }
+    .prog-fill.plan { background: #94a3b8; }
+
+    /* Pagination */
+    .pager {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pager-btns { display: flex; align-items: center; gap: 6px; }
+
+    /* ===== Tab 3: Taxonomy Two-Pane Radar ===== */
+    .tax-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .tax-sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+    .tax-group-hd {
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border-bottom: 1px solid #eef2f6;
+      border-top: 1px solid #eef2f6;
+      letter-spacing: .3px;
+    }
+    .tax-group-hd:first-child { border-top: none; }
+    .tax-nav-item {
+      width: 100%;
+      border: none;
+      background: #fff;
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: inherit;
+      transition: background .12s;
+    }
+    .tax-nav-item:hover { background: #f8fafc; }
+    .tax-nav-item.active { background: #eff6ff; box-shadow: inset 3px 0 0 var(--primary); }
+    .tax-nav-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tax-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .tax-name { font-weight: 700; font-size: 12.8px; color: var(--navy); flex: 1; }
+    .tax-counts { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+    .tax-en { font-size: 11px; color: var(--muted); padding-left: 15px; }
+
+    .tax-main { display: flex; flex-direction: column; gap: 12px; }
+    .tax-hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .tax-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .tax-hero h2 { margin: 0; font-size: 18px; color: var(--navy); }
+    .tax-hero-en { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+    .tax-hero p { margin: 8px 0 10px; color: var(--text-2); font-size: 13px; }
+
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .radar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .radar-card h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hbar-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 38px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 7px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 5px;
+    }
+    .hbar-row:hover { background: #eff6ff; }
+    .hbar-lbl { font-size: 11.8px; font-weight: 600; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hbar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 999px; background: #2563eb; }
+    .hbar-val { font-size: 11.5px; font-family: var(--mono); color: var(--muted); text-align: right; }
+
+    /* ===== Tab 4: Schedules, Releases & News ===== */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-head:first-child { margin-top: 0; }
+    .sec-head h2 { margin: 0; font-size: 15.5px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+    #newsGrid { align-items: start; }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      transition: all .14s;
+    }
+    a.info-card:hover { border-color: #93c5fd; box-shadow: 0 3px 10px rgba(29, 78, 216, .08); transform: translateY(-1px); }
+    .info-card h3 { margin: 0; font-size: 14px; line-height: 1.4; color: var(--navy); }
+    .info-card h3 a { color: inherit; text-decoration: none; }
+    .info-card h3 a:hover { color: var(--primary); }
+    body.tech-mode .news-card { border-top: 3px solid #1e3a8a; }
     .tech-details {
-      margin-top: 2px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 10px;
+      margin-top: 2px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 5px 9px;
     }
     .tech-details summary {
-      cursor: pointer; font-size: 11.5px; font-weight: 700; color: #1e3a8a; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; user-select: none;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
     }
     .tech-details summary::-webkit-details-marker { display: none; }
-    .tech-details summary::after { content: "展开 ▾"; font-weight: 600; color: #64748b; }
+    .tech-details summary::after { content: "展开 ▾"; color: var(--muted); font-weight: 600; }
     .tech-details[open] summary::after { content: "收起 ▴"; }
-    .tech-points {
-      margin: 6px 0 0; padding: 0 0 0 16px; font-size: 12px; color: #1e293b; line-height: 1.5;
-    }
-    .tech-points li { margin-bottom: 4px; }
-    .tech-points li:last-child { margin-bottom: 0; }
-
+    .tech-points { margin: 5px 0 0; padding-left: 16px; font-size: 11.8px; color: var(--text-2); }
+    .tech-points li { margin-bottom: 3px; }
     .tech-row {
-      font-size: 11.5px; color: #475569; background: #f1f5f9; border-radius: 6px;
-      padding: 5px 8px; margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-top: auto;
+      font-size: 11px;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 5px;
+      padding: 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .tech-row a { color: #1d4ed8; text-decoration: none; font-weight: 600; white-space: nowrap; }
-    .more-wrap { text-align: center; margin-top: 14px; }
-    .btn-more {
-      border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; font-weight: 600;
-      padding: 7px 18px; border-radius: 999px; cursor: pointer;
+    .tech-row a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    /* ===== Right Slide-Over Detail Drawer ===== */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .42);
+      z-index: 400;
     }
-    .btn-more:hover { border-color: var(--primary); color: var(--primary); }
-    #searchResults { margin-top: 12px; display: none; }
-    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px; }
+    .drawer-backdrop.open { display: block; }
+    aside.detail-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 560px;
+      max-width: 96vw;
+      background: #fff;
+      z-index: 410;
+      box-shadow: -8px 0 32px rgba(15, 23, 42, .22);
+      transform: translateX(102%);
+      transition: transform .2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    aside.detail-drawer.open { transform: translateX(0); }
+    .dr-head {
+      padding: 13px 16px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .dr-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .dr-head-title { font-weight: 800; font-size: 14.5px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dr-close-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dr-close-btn:hover { background: #334155; color: #fff; }
+    .dr-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dr-sec {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      background: #fafcff;
+    }
+    .dr-sec-hd {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      font-size: 12.2px;
+    }
+    .kv-lbl { font-size: 11px; color: var(--muted); }
+    .kv-val { font-weight: 600; color: var(--navy); word-break: break-word; }
+    .rel-item-row {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all .12s;
+    }
+    .rel-item-row:last-child { margin-bottom: 0; }
+    .rel-item-row:hover { border-color: var(--primary); background: #eff6ff; }
+    .note-area {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      resize: vertical;
+      outline: none;
+    }
+    .note-area:focus { border-color: var(--primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .2s;
+      z-index: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .32);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tax-layout { grid-template-columns: 1fr; }
+      .tax-sidebar { position: static; max-height: 300px; }
+      .radar-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: 1fr 1fr; }
+      .global-search-wrap { order: 10; max-width: none; flex-basis: 100%; margin: 0 0 8px; }
+      .kv-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<body>
-  <header class="nav">
-    <a class="brand" href="index.html">3GPP Portal</a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">首页总览</a>
-      <a href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">会议日程</a>
-      <a href="#news">最新进展</a>
-      <a href="guide.html">科普与手册</a>
-    </nav>
-    <div class="mode-switch" title="切换面向非从业人员的科普视角或面向同行的专业视角">
-      <button id="btnPlain" class="active" onclick="setMode('plain')">科普视角</button>
-      <button id="btnTech" onclick="setMode('tech')">专业视角</button>
+<body class="tech-mode">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span>3GPP Intelligence DB</span>
+        <span class="brand-badge">PORTAL</span>
+      </a>
+
+      <nav class="tab-nav" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtn-wp" onclick="switchTab('wp')">
+          立项库 <span class="tab-cnt" id="cntWp">-</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn-specs" onclick="switchTab('specs')">
+          规范族谱 <span class="tab-cnt" id="cntSpecs">-</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn-tax" onclick="switchTab('tax')">
+          技术图谱 <span class="tab-cnt" id="cntTax">-</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn-sched" onclick="switchTab('sched')">
+          日程与动态 <span class="tab-cnt" id="cntMt">-</span>
+        </button>
+      </nav>
+
+      <div class="global-search-wrap">
+        <input id="globalSearchInput" type="text" autocomplete="off"
+               placeholder="全库检索：FS_6G_Radio、38.760-3、SBI、RAN2..."
+               oninput="onGlobalSearch(this.value)"
+               onfocus="onGlobalSearch(this.value)" />
+        <span class="kbd-hint">/</span>
+        <div id="globalSearchDrop" class="search-dropdown"></div>
+      </div>
+
+      <div class="header-actions">
+        <a class="ext-link" href="https://yx-void.github.io/3GPPSchedule/" target="_blank" rel="noopener">纯日程表 ↗</a>
+        <a class="ext-link" href="guide.html">手册</a>
+        <div class="mode-switch" title="切换专业视角或通俗科普视角">
+          <button type="button" id="btnTech" class="active" onclick="setMode('tech')">专业</button>
+          <button type="button" id="btnPlain" onclick="setMode('plain')">科普</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1 id="heroTitle">看懂 5G-Advanced 与 6G 国际标准进展</h1>
-      <p id="heroDesc">自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。当前为「科普视角」，自动将英文动态转为中文大白话导读。</p>
-      <div class="search-bar">
-        <input id="globalSearch" type="text" placeholder="搜索会议、6G、AI/ML、NTN、RAN2 或科普词条..." oninput="runSearch(this.value)" />
+  <main class="workspace">
+    <!-- KPI Strip -->
+    <section class="kpi-strip">
+      <button type="button" class="kpi-card active" id="kpi-wp" onclick="switchTab('wp')">
+        <div>
+          <div class="kpi-lbl">Work Plan 标准立项 (Rel-17~21)</div>
+          <div class="kpi-val" id="kpiWpTotal">-</div>
+          <div class="kpi-sub" id="kpiWpSub">正在加载 data/work_plan.json...</div>
+        </div>
+        <span class="kpi-pill" id="kpiWpActive">- 在研</span>
+      </button>
+
+      <button type="button" class="kpi-card" id="kpi-specs" onclick="switchTab('specs')">
+        <div>
+          <div class="kpi-lbl">TS / TR 规范族谱 (Rel-15+)</div>
+          <div class="kpi-val" id="kpiSpecTotal">-</div>
+          <div class="kpi-sub" id="kpiSpecSub">TS / TR 双向反查与 FTP 直链</div>
+        </div>
+        <span class="kpi-pill" id="kpiSpecSplit">TS / TR</span>
+      </button>
+
+      <button type="button" class="kpi-card" id="kpi-tax" onclick="switchTab('tax')">
+        <div>
+          <div class="kpi-lbl">行业技术赛道图谱</div>
+          <div class="kpi-val" id="kpiTaxTotal">-</div>
+          <div class="kpi-sub" id="kpiTaxSub">跨版本 · 跨工作组全景映射</div>
+        </div>
+        <span class="kpi-pill">6G / AI / SBI</span>
+      </button>
+
+      <button type="button" class="kpi-card" id="kpi-sched" onclick="switchTab('sched')">
+        <div>
+          <div class="kpi-lbl">纳管 3GPP 会议日程</div>
+          <div class="kpi-val" id="kpiMtTotal">-</div>
+          <div class="kpi-sub" id="kpiMtSub">加载中...</div>
+        </div>
+        <span class="kpi-pill" id="kpiMtLive">- Live</span>
+      </button>
+    </section>
+
+    <!-- ================= TAB 1: Work Plan ================= -->
+    <section class="tab-panel active" id="panel-wp">
+      <div class="panel-box">
+        <div class="filter-bar">
+          <div class="filter-row">
+            <input id="wpQ" class="f-input" type="text" placeholder="筛选 Acronym / UID / 标题 / 牵头机构 / 规范号 / WID..." oninput="applyWpFilters(true)" />
+            <select id="wpRel" class="f-select" onchange="onWpCascadeChange()"><option value="">全部 Release</option></select>
+            <select id="wpTsg" class="f-select" onchange="onWpCascadeChange()">
+              <option value="">全部 TSG</option>
+              <option value="RAN">TSG RAN</option>
+              <option value="SA">TSG SA</option>
+              <option value="CT">TSG CT</option>
+              <option value="OTHER">其他</option>
+            </select>
+            <select id="wpWg" class="f-select" onchange="applyWpFilters(true)"><option value="">全部工作组 (WG)</option></select>
+            <select id="wpDom" class="f-select" onchange="applyWpFilters(true)"><option value="">全部技术赛道</option></select>
+            <select id="wpType" class="f-select" onchange="applyWpFilters(true)">
+              <option value="">全部类型</option>
+              <option value="Study Item (SI)">Study Item (SI)</option>
+              <option value="Work Item (WI)">Work Item (WI)</option>
+              <option value="Feature">Feature</option>
+            </select>
+            <select id="wpStatus" class="f-select" onchange="applyWpFilters(true)">
+              <option value="">全部状态</option>
+              <option value="OPEN">在研 + 计划中 (未完成)</option>
+              <option value="Active">Active (进行中)</option>
+              <option value="Planned">Planned (0% 计划中)</option>
+              <option value="Completed">Completed (100%)</option>
+            </select>
+            <select id="wpOrg" class="f-select" onchange="applyWpFilters(true)"><option value="">全部牵头机构</option></select>
+          </div>
+          <div class="filter-row">
+            <label class="f-check"><input type="checkbox" id="wpHasMt" onchange="applyWpFilters(true)" /> 仅看已关联近期会议</label>
+            <label class="f-check"><input type="checkbox" id="wpStarOnly" onchange="applyWpFilters(true)" /> 仅看本地收藏 ★ (<span id="wpStarCount">0</span>)</label>
+            <div class="quick-chips" id="wpQuickChips">
+              <button type="button" class="q-chip" onclick="quickWpPreset('rel20_open')">Rel-20 在研</button>
+              <button type="button" class="q-chip" onclick="quickWpPreset('6g')">6G 全景</button>
+              <button type="button" class="q-chip" onclick="quickWpPreset('aiml')">AI/ML</button>
+              <button type="button" class="q-chip" onclick="quickWpPreset('sbi')">RAN-CN SBI</button>
+              <button type="button" class="q-chip" onclick="quickWpPreset('isac')">ISAC 通感</button>
+              <button type="button" class="q-chip" onclick="quickWpPreset('ran2')">RAN2</button>
+              <button type="button" class="q-chip" onclick="quickWpPreset('ran3')">RAN3</button>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:6px;">
+              <button type="button" class="btn" onclick="resetWpFilters()">重置筛选</button>
+              <button type="button" class="btn btn-primary" onclick="copyWpTsv()">复制 Excel (TSV)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <div id="wpStatusText">正在加载立项库...</div>
+          <div id="wpMetaText">快捷键：<code>/</code> 全库检索 · <code>1-4</code> 切 Tab · 点击行打开详情抽屉</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th style="width:32px;">★</th>
+                <th class="sortable" style="width:82px;" onclick="sortWp('release_num')">Release <span id="sortWp-release_num">▾</span></th>
+                <th class="sortable" style="width:185px;" onclick="sortWp('acronym')">Acronym / UID <span id="sortWp-acronym"></span></th>
+                <th>课题名称 &amp; 行业技术赛道</th>
+                <th style="width:125px;">主责 / 协同 WG</th>
+                <th class="sortable" style="width:140px;" onclick="sortWp('rapporteur_org')">牵头机构 <span id="sortWp-rapporteur_org"></span></th>
+                <th class="sortable" style="width:96px;" onclick="sortWp('completion_pct')">完成度 <span id="sortWp-completion_pct"></span></th>
+                <th style="width:155px;">关联规范 (TS/TR)</th>
+                <th style="width:115px;">近期会议</th>
+              </tr>
+            </thead>
+            <tbody id="wpTbody">
+              <tr><td colspan="9" class="empty-state">正在加载 data/work_plan.json...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <div id="wpPagerInfo">-</div>
+          <div class="pager-btns">
+            <select id="wpPageSize" class="f-select" style="height:28px;" onchange="changeWpPageSize(this.value)">
+              <option value="50" selected>50 条/页</option>
+              <option value="100">100 条/页</option>
+              <option value="200">200 条/页</option>
+            </select>
+            <button type="button" class="btn btn-sm" onclick="goWpPage(-1)">上一页</button>
+            <span id="wpPageNum" style="font-family:var(--mono);padding:0 6px;">1 / 1</span>
+            <button type="button" class="btn btn-sm" onclick="goWpPage(1)">下一页</button>
+          </div>
+        </div>
       </div>
-      <div id="searchResults"></div>
     </section>
 
-    <section class="stats-grid">
-      <button type="button" class="stat-card" id="cardLive" onclick="toggleMeetingDrawer('live')">
-        <div class="num" id="stLive">-</div>
-        <div class="lbl">正在进行的会议 (Live)</div>
-        <div class="hint">点击查看列表 →</div>
-      </button>
-      <button type="button" class="stat-card" id="cardUp" onclick="toggleMeetingDrawer('upcoming')">
-        <div class="num" id="stUp">-</div>
-        <div class="lbl">即将召开的会议 (Upcoming)</div>
-        <div class="hint">点击查看列表 →</div>
-      </button>
-      <button type="button" class="stat-card" id="cardAll" onclick="toggleMeetingDrawer('all')">
-        <div class="num" id="stMt">-</div>
-        <div class="lbl">当前纳管日程总数</div>
-        <div class="hint">点击展开全部 →</div>
-      </button>
-      <button type="button" class="stat-card" onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">
-        <div class="num" id="stNews">-</div>
-        <div class="lbl">官方最新新闻条目</div>
-        <div class="hint">点击直达新闻 →</div>
-      </button>
-    </section>
+    <!-- ================= TAB 2: Specs Registry ================= -->
+    <section class="tab-panel" id="panel-specs">
+      <div class="panel-box">
+        <div class="filter-bar">
+          <div class="filter-row">
+            <input id="spQ" class="f-input" type="text" placeholder="搜索规范号（如 38.760-3、38.331）、关联立项或系列..." oninput="applySpecFilters(true)" />
+            <select id="spSeries" class="f-select" onchange="applySpecFilters(true)"><option value="">全部系列 (Series)</option></select>
+            <select id="spType" class="f-select" onchange="applySpecFilters(true)">
+              <option value="">全部类型 (TS/TR)</option>
+              <option value="TS">TS (技术规范)</option>
+              <option value="TR">TR (技术报告)</option>
+            </select>
+            <select id="spWg" class="f-select" onchange="applySpecFilters(true)"><option value="">全部工作组 (WG)</option></select>
+            <select id="spRel" class="f-select" onchange="applySpecFilters(true)"><option value="">覆盖 Release</option></select>
+            <select id="spDom" class="f-select" onchange="applySpecFilters(true)"><option value="">全部技术赛道</option></select>
+            <div style="margin-left:auto;display:flex;gap:6px;">
+              <button type="button" class="btn" onclick="resetSpecFilters()">重置</button>
+              <button type="button" class="btn btn-primary" onclick="copySpecsTsv()">复制 Excel (TSV)</button>
+            </div>
+          </div>
+        </div>
 
-    <section id="meetingDrawer">
-      <div class="drawer-head">
-        <h3 id="drawerTitle">会议列表</h3>
-        <button type="button" class="drawer-close" onclick="closeMeetingDrawer()">收起 ✕</button>
+        <div class="status-bar">
+          <div id="spStatusText">正在加载规范族谱...</div>
+          <div>点击任意规范行反查所有关联 WI/SI，或直接跳转 3GPP 官方 FTP 存档下载</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th class="sortable" style="width:130px;" onclick="sortSpecs('spec_no')">规范编号 <span id="sortSp-spec_no"></span></th>
+                <th style="width:230px;">所属系列</th>
+                <th style="width:130px;">主责 / 涉及 WG</th>
+                <th class="sortable" style="width:165px;" onclick="sortSpecs('latest_release_num')">覆盖 Release <span id="sortSp-latest_release_num">▾</span></th>
+                <th class="sortable" style="width:95px;" onclick="sortSpecs('wi_count')">关联立项 <span id="sortSp-wi_count"></span></th>
+                <th>代表性立项课题 (双向反查)</th>
+                <th style="width:160px;">技术赛道</th>
+                <th style="width:90px;">官方直链</th>
+              </tr>
+            </thead>
+            <tbody id="spTbody">
+              <tr><td colspan="8" class="empty-state">正在加载 data/specs_registry.json...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <div id="spPagerInfo">-</div>
+          <div class="pager-btns">
+            <button type="button" class="btn btn-sm" onclick="goSpecPage(-1)">上一页</button>
+            <span id="spPageNum" style="font-family:var(--mono);padding:0 6px;">1 / 1</span>
+            <button type="button" class="btn btn-sm" onclick="goSpecPage(1)">下一页</button>
+          </div>
+        </div>
       </div>
-      <div class="mt-list" id="drawerList"></div>
     </section>
 
-    <section id="releases">
-      <div class="sec-title">
-        <h2>Release 演进速览（5G-A → 6G）</h2>
-        <span class="meta" id="releasesUpdated"><a href="guide.html#release" class="meta">查看全部版本 →</a></span>
+    <!-- ================= TAB 3: Tech Taxonomy Radar ================= -->
+    <section class="tab-panel" id="panel-tax">
+      <div class="tax-layout">
+        <aside class="tax-sidebar" id="taxSidebar">
+          <div class="empty-state">正在加载技术图谱...</div>
+        </aside>
+        <div class="tax-main" id="taxMain">
+          <div class="panel-box empty-state">请选择左侧任意行业技术赛道查看全景演进。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: Schedules, Releases & News ================= -->
+    <section class="tab-panel" id="panel-sched">
+      <div class="sec-head">
+        <h2>Release 演进里程碑（5G-A → 6G）</h2>
+        <span class="sub-line" id="releasesUpdated"></span>
       </div>
       <div class="card-grid" id="releasesGrid">
-        <div class="card"><div class="meta">正在加载 data/releases.json...</div></div>
+        <div class="info-card"><div class="sub-line">正在加载 data/releases.json...</div></div>
       </div>
-    </section>
 
-    <section id="news">
-      <div class="sec-title">
-        <h2>3GPP 官方最新进展 <span class="tag" id="modeBadge">科普视角 · 中文导读</span></h2>
-        <span class="meta" id="newsUpdated">加载中...</span>
+      <div class="sec-head" style="margin-top:20px;">
+        <h2>纳管 3GPP 会议日程（点击直达纯日程表）</h2>
+        <div class="quick-chips" id="mtFilterChips">
+          <button type="button" class="q-chip active" onclick="setMtFilter('all', this)">全部</button>
+          <button type="button" class="q-chip" onclick="setMtFilter('live', this)">进行中 Live</button>
+          <button type="button" class="q-chip" onclick="setMtFilter('upcoming', this)">即将召开 Upcoming</button>
+          <button type="button" class="q-chip" onclick="setMtFilter('ended', this)">已结束 Ended</button>
+        </div>
+      </div>
+      <div class="card-grid" id="meetingsGrid">
+        <div class="info-card"><div class="sub-line">正在加载 data/manifest.json...</div></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:22px;">
+        <h2>3GPP 官方动态流 <span class="tag" id="newsModeBadge">专业视角 · 规范与干货</span></h2>
+        <span class="sub-line" id="newsUpdated"></span>
       </div>
       <div class="card-grid" id="newsGrid">
-        <div class="card"><div class="meta">正在加载 data/news.json...</div></div>
+        <div class="info-card"><div class="sub-line">正在加载 data/news.json...</div></div>
       </div>
-      <div class="more-wrap" id="newsMoreWrap" style="display:none;">
-        <button type="button" class="btn-more" id="btnToggleNews" onclick="toggleShowAllNews()">展开全部新闻</button>
+      <div style="text-align:center;margin-top:12px;" id="newsMoreWrap">
+        <button type="button" class="btn" id="btnToggleNews" onclick="toggleShowAllNews()">展开全部动态</button>
       </div>
     </section>
 
     <footer class="footer">
-      <div>Beta Version · 数据自动同步自 3GPP 官方网站与 FTP，仅供参考；个人标星与备注仅存浏览器本地。</div>
+      3GPP Intelligence Portal · 数据自动同步自 3GPP 官方 Work Plan、Specs Archive 与会议 FTP · 收藏与批注仅存浏览器本地
     </footer>
   </main>
 
+  <!-- Right Slide-Over Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="detailDrawer" class="detail-drawer" aria-hidden="true">
+    <div class="dr-head">
+      <div class="dr-head-left">
+        <button type="button" id="drBackBtn" class="dr-close-btn" style="display:none;" onclick="drawerGoBack()">← 返回</button>
+        <div class="dr-head-title" id="drHeadTitle">详情</div>
+      </div>
+      <button type="button" class="dr-close-btn" onclick="closeDrawer()">关闭 (Esc)</button>
+    </div>
+    <div class="dr-body" id="drBody"></div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
   <script>
     const SCHEDULE_BASE = "https://yx-void.github.io/3GPPSchedule/";
+    const LS_STAR_KEY = "3gpp_portal_starred_wis_v1";
+    const LS_NOTE_KEY = "3gpp_portal_wi_notes_v1";
+    const LS_MODE_KEY = "3gpp_portal_mode";
+
     const TAG_CN = {
       "6G": "下一代通信 6G", "AI/ML": "人工智能", "NTN": "卫星通信",
       "5G-A": "5G 升级版", "Rel-20": "6G 研究期", "Rel-19": "5G-A 增强",
       "XR": "扩展现实", "Sensing": "通感一体", "Security": "安全与隐私", "3GPP": "标准动态"
     };
-    const STATE = { mode: "plain", showAllNews: false, news: [], releases: [], index: [], manifest: [], drawerKey: "" };
 
+    const DB = {
+      mode: "tech",
+      activeTab: "wp",
+      workPlanMeta: null,
+      workItems: [],
+      wiByUid: new Map(),
+      childrenByParent: new Map(),
+      specsMeta: null,
+      specs: [],
+      specByNo: new Map(),
+      taxonomy: [],
+      domainById: new Map(),
+      manifest: [],
+      meetingById: new Map(),
+      releases: [],
+      news: [],
+      searchIndex: [],
+      lastSearchHits: [],
+      currentCopyText: "",
+      currentCopyMsg: "",
+
+      // Filters & pagination state
+      wpFiltered: [],
+      wpPage: 1,
+      wpPageSize: 50,
+      wpSortKey: "release_num",
+      wpSortDir: -1,
+
+      spFiltered: [],
+      spPage: 1,
+      spPageSize: 60,
+      spSortKey: "latest_release_num",
+      spSortDir: -1,
+
+      activeDomainId: "",
+      taxOnlyActive: false,
+      taxRelFilter: "",
+      radarOrgList: [],
+      mtPhaseFilter: "all",
+      showAllNews: false,
+
+      // Local user state
+      starredUids: new Set(),
+      notesMap: {},
+
+      // Drawer history stack
+      drawerStack: []
+    };
+
+    /* ===== Utilities ===== */
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function getTodayYmd() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function getPhase(m, todayYmd) {
+    function getTodayYmd() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getMeetingPhase(m, today) {
       const s = String(m.start_date || "").trim();
       const e = String(m.end_date || s).trim();
       if (!s) return "ended";
-      if (todayYmd >= s && todayYmd <= e) return "live";
-      if (todayYmd < s) return "upcoming";
+      if (today >= s && today <= e) return "live";
+      if (today < s) return "upcoming";
       return "ended";
     }
 
-    function normalizeSearchUrl(rawUrl) {
-      const u = String(rawUrl || "").trim();
-      return u.startsWith("schedule.html") ? (SCHEDULE_BASE + u.slice("schedule.html".length)) : u;
+    function relTagClass(rel) {
+      const r = String(rel || "");
+      if (r.includes("21")) return "tag-rel-21";
+      if (r.includes("20")) return "tag-rel-20";
+      if (r.includes("19")) return "tag-rel-19";
+      if (r.includes("18")) return "tag-rel-18";
+      return "tag-rel";
     }
 
+    function typeTagHtml(t) {
+      const s = String(t || "");
+      if (s.includes("Study")) return `<span class="tag tag-si">SI</span>`;
+      if (s.includes("Feature")) return `<span class="tag tag-feat">Feature</span>`;
+      return `<span class="tag tag-wi">WI</span>`;
+    }
+
+    function domainBadgeHtml(did, clickable = false) {
+      const d = DB.domainById.get(did);
+      const name = d ? (DB.mode === "plain" ? d.name_cn : d.name_cn.split("（")[0]) : did;
+      const color = (d && d.color) || "#475569";
+      const safeId = encodeURIComponent(did);
+      const clickAttr = clickable
+        ? `onclick="event.stopPropagation();jumpToTaxonomy(decodeURIComponent('${safeId}'))" style="cursor:pointer;color:${color};border-color:${color}44;background:${color}14;"`
+        : `style="color:${color};border-color:${color}44;background:${color}14;"`;
+      return `<span class="tag tag-dom" ${clickAttr}>${esc(name)}</span>`;
+    }
+
+    function loadLocalUserState() {
+      try {
+        const m = localStorage.getItem(LS_MODE_KEY);
+        if (m === "plain" || m === "tech") DB.mode = m;
+        const stars = JSON.parse(localStorage.getItem(LS_STAR_KEY) || "[]");
+        if (Array.isArray(stars)) DB.starredUids = new Set(stars.map(String));
+        const notes = JSON.parse(localStorage.getItem(LS_NOTE_KEY) || "{}");
+        if (notes && typeof notes === "object") DB.notesMap = notes;
+      } catch (_) {}
+      document.getElementById("wpStarCount").textContent = DB.starredUids.size;
+    }
+
+    function saveStars() {
+      try { localStorage.setItem(LS_STAR_KEY, JSON.stringify([...DB.starredUids])); } catch (_) {}
+      document.getElementById("wpStarCount").textContent = DB.starredUids.size;
+    }
+
+    function toggleStar(uid, ev) {
+      if (ev) ev.stopPropagation();
+      const key = String(uid);
+      if (DB.starredUids.has(key)) {
+        DB.starredUids.delete(key);
+        showToast("已取消收藏");
+      } else {
+        DB.starredUids.add(key);
+        showToast("已加入本地收藏 ★");
+      }
+      saveStars();
+      renderWpTable();
+      const drStar = document.getElementById("drStarBtn");
+      if (drStar && drStar.dataset.uid === key) {
+        drStar.textContent = DB.starredUids.has(key) ? "★ 已收藏" : "☆ 收藏课题";
+      }
+    }
+
+    function saveWiNoteFromDrawer(uid) {
+      const ta = document.getElementById("drNoteArea");
+      if (!ta) return;
+      const key = String(uid);
+      const v = String(ta.value || "").trim();
+      if (v) DB.notesMap[key] = v;
+      else delete DB.notesMap[key];
+      try { localStorage.setItem(LS_NOTE_KEY, JSON.stringify(DB.notesMap)); } catch (_) {}
+      renderWpTable();
+      showToast("本地批注已保存");
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg || "已复制到剪贴板");
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(okMsg || "已复制到剪贴板");
+      }
+    }
+
+    function copyCurrentDrawerCitation() {
+      if (DB.currentCopyText) copyText(DB.currentCopyText, DB.currentCopyMsg || "已复制");
+    }
+
+    /* ===== Mode & Tab Switching ===== */
     function setMode(m) {
-      STATE.mode = m === "tech" ? "tech" : "plain";
-      try { localStorage.setItem("3gpp_portal_mode", STATE.mode); } catch (_) {}
-      const isTech = STATE.mode === "tech";
+      DB.mode = m === "plain" ? "plain" : "tech";
+      try { localStorage.setItem(LS_MODE_KEY, DB.mode); } catch (_) {}
+      const isTech = DB.mode === "tech";
       document.body.classList.toggle("tech-mode", isTech);
-      document.getElementById("btnPlain").classList.toggle("active", !isTech);
       document.getElementById("btnTech").classList.toggle("active", isTech);
-      document.getElementById("modeBadge").textContent = isTech ? "专业视角 · 规范与干货" : "科普视角 · 中文导读";
-      document.getElementById("heroDesc").textContent = isTech
-        ? "当前为「专业视角」：展示英文原题、冻结里程碑（Stage 3 / ASN.1）、涉及 TSG/WG/规范号及正文提炼的技术要点。"
-        : "自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。当前为「科普视角」，自动将英文动态转为中文大白话导读。";
+      document.getElementById("btnPlain").classList.toggle("active", !isTech);
+      document.getElementById("newsModeBadge").textContent = isTech ? "专业视角 · 规范与干货" : "科普视角 · 中文导读";
       renderReleases();
       renderNews();
+      if (DB.activeTab === "wp") renderWpTable();
+      if (DB.activeTab === "tax") renderTaxonomyDetail();
     }
 
-    function toggleShowAllNews() {
-      STATE.showAllNews = !STATE.showAllNews;
-      renderNews();
+    function switchTab(tab) {
+      if (!["wp", "specs", "tax", "sched"].includes(tab)) tab = "wp";
+      DB.activeTab = tab;
+      ["wp", "specs", "tax", "sched"].forEach(k => {
+        document.getElementById("tabBtn-" + k).classList.toggle("active", k === tab);
+        document.getElementById("panel-" + k).classList.toggle("active", k === tab);
+        document.getElementById("kpi-" + k).classList.toggle("active", k === tab);
+      });
+      if (tab === "tax" && !DB.activeDomainId && DB.taxonomy.length) {
+        selectDomain(DB.taxonomy[0].id, false);
+      }
     }
 
-    function closeMeetingDrawer() {
-      STATE.drawerKey = "";
-      document.getElementById("meetingDrawer").style.display = "none";
-      ["cardLive", "cardUp", "cardAll"].forEach(id => document.getElementById(id).classList.remove("active"));
+    /* ===== TAB 1: Work Plan Cascading Filters & Table ===== */
+    function initWpFilterOptions() {
+      const relSel = document.getElementById("wpRel");
+      const relCounts = (DB.workPlanMeta && DB.workPlanMeta.summary && DB.workPlanMeta.summary.by_release) || {};
+      const relKeys = Object.keys(relCounts);
+      relSel.innerHTML = `<option value="">全部 Release (${DB.workItems.length})</option>` +
+        relKeys.map(r => `<option value="${esc(r)}">${esc(r)} (${relCounts[r]})</option>`).join("");
+
+      const domSel = document.getElementById("wpDom");
+      domSel.innerHTML = `<option value="">全部技术赛道 (${DB.taxonomy.length})</option>` +
+        DB.taxonomy.map(d => `<option value="${esc(d.id)}">${esc(d.name_cn)} (${d.wi_count})</option>`).join("");
+
+      refreshWpCascadingSelects();
     }
 
-    function toggleMeetingDrawer(key) {
-      if (STATE.drawerKey === key) { closeMeetingDrawer(); return; }
-      STATE.drawerKey = key;
-      ["cardLive", "cardUp", "cardAll"].forEach(id => document.getElementById(id).classList.remove("active"));
-      const cardId = key === "live" ? "cardLive" : (key === "upcoming" ? "cardUp" : "cardAll");
-      document.getElementById(cardId).classList.add("active");
+    function refreshWpCascadingSelects() {
+      const rel = document.getElementById("wpRel").value;
+      const tsg = document.getElementById("wpTsg").value;
+      const prevWg = document.getElementById("wpWg").value;
+      const prevOrg = document.getElementById("wpOrg").value;
 
-      const today = getTodayYmd();
-      let list = STATE.manifest.slice();
-      let title = `全部纳管会议日程（本地日期：${today}）`;
-      if (key === "live") {
-        list = list.filter(m => getPhase(m, today) === "live");
-        title = `正在进行的会议 Live（${today}）`;
-      } else if (key === "upcoming") {
-        list = list.filter(m => getPhase(m, today) === "upcoming");
-        title = `即将召开的会议 Upcoming（${today}）`;
+      const wgCounts = new Map();
+      const orgCounts = new Map();
+
+      for (const it of DB.workItems) {
+        if (rel && it.release !== rel) continue;
+        if (tsg && it.tsg !== tsg) continue;
+        const wgs = [it.lead_wg, ...(it.supporting_wgs || [])].filter(Boolean);
+        for (const w of new Set(wgs)) wgCounts.set(w, (wgCounts.get(w) || 0) + 1);
+        if (it.rapporteur_org) orgCounts.set(it.rapporteur_org, (orgCounts.get(it.rapporteur_org) || 0) + 1);
       }
 
-      document.getElementById("drawerTitle").textContent = `${title} — 共 ${list.length} 场`;
-      const box = document.getElementById("drawerList");
-      box.innerHTML = !list.length ? `<div class="meta">当前分类下暂无会议。</div>` : list.map(m => {
-        const ph = getPhase(m, today);
-        const badge = ph === "live"
-          ? '<span class="tag tag-live">Live</span>'
-          : (ph === "upcoming" ? '<span class="tag tag-up">Upcoming</span>' : '<span class="tag tag-end">Ended</span>');
-        const link = `${SCHEDULE_BASE}?meeting=${encodeURIComponent(m.id)}`;
-        return `<a class="mt-item" href="${esc(link)}" target="_blank" rel="noopener">
-          <div class="mt-top"><span class="mt-code">${esc(m.meeting_code || m.id)}</span>${badge}</div>
-          <div class="mt-meta">${esc(m.wg_name || "")}${m.start_date ? " · " + esc(m.start_date) : ""}${m.end_date ? " ~ " + esc(m.end_date) : ""}</div>
-          <div class="mt-meta">${esc(m.location || "3GPP")} · ${m.item_count || 0} 条日程</div>
-        </a>`;
-      }).join("");
-      document.getElementById("meetingDrawer").style.display = "block";
+      const sortedWgs = [...wgCounts.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+      const wgSel = document.getElementById("wpWg");
+      wgSel.innerHTML = `<option value="">全部工作组 (${sortedWgs.length})</option>` +
+        sortedWgs.map(([w, c]) => `<option value="${esc(w)}">${esc(w)} (${c})</option>`).join("");
+      if (prevWg && wgCounts.has(prevWg)) wgSel.value = prevWg;
+
+      const sortedOrgs = [...orgCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 60);
+      const orgSel = document.getElementById("wpOrg");
+      orgSel.innerHTML = `<option value="">全部牵头机构 (Top ${sortedOrgs.length})</option>` +
+        sortedOrgs.map(([o, c]) => `<option value="${esc(o)}">${esc(o)} (${c})</option>`).join("");
+      if (prevOrg && orgCounts.has(prevOrg)) orgSel.value = prevOrg;
     }
 
-    function renderReleases() {
-      const box = document.getElementById("releasesGrid");
-      if (!box) return;
-      if (!STATE.releases.length) {
-        box.innerHTML = `<div class="card"><div class="meta">暂无已同步数据，运行 <code>scripts/sync_releases.py</code> 后将自动填充。</div></div>`;
+    function onWpCascadeChange() {
+      refreshWpCascadingSelects();
+      applyWpFilters(true);
+    }
+
+    function applyWpFilters(resetPage) {
+      const qRaw = document.getElementById("wpQ").value.trim().toLowerCase();
+      const qTokens = qRaw ? qRaw.split(/\s+/).filter(Boolean) : [];
+      const rel = document.getElementById("wpRel").value;
+      const tsg = document.getElementById("wpTsg").value;
+      const wg = document.getElementById("wpWg").value;
+      const dom = document.getElementById("wpDom").value;
+      const type = document.getElementById("wpType").value;
+      const status = document.getElementById("wpStatus").value;
+      const org = document.getElementById("wpOrg").value;
+      const hasMt = document.getElementById("wpHasMt").checked;
+      const starOnly = document.getElementById("wpStarOnly").checked;
+
+      const res = [];
+      for (const it of DB.workItems) {
+        if (rel && it.release !== rel) continue;
+        if (tsg && it.tsg !== tsg) continue;
+        if (wg) {
+          if (it.lead_wg !== wg && !(it.supporting_wgs || []).includes(wg)) continue;
+        }
+        if (dom && !(it.tech_domains || []).includes(dom)) continue;
+        if (type && it.type !== type) continue;
+        if (status === "OPEN") {
+          if (it.status === "Completed") continue;
+        } else if (status && it.status !== status) continue;
+        if (org && it.rapporteur_org !== org) continue;
+        if (hasMt && !(it.related_meetings && it.related_meetings.length)) continue;
+        if (starOnly && !DB.starredUids.has(String(it.uid))) continue;
+
+        if (qTokens.length) {
+          const hay = it._hay;
+          let ok = true;
+          for (const tk of qTokens) {
+            if (!hay.includes(tk)) { ok = false; break; }
+          }
+          if (!ok) continue;
+        }
+        res.push(it);
+      }
+
+      DB.wpFiltered = res;
+      sortWpArray();
+      if (resetPage) DB.wpPage = 1;
+      renderWpTable();
+    }
+
+    function sortWp(key) {
+      if (DB.wpSortKey === key) DB.wpSortDir *= -1;
+      else {
+        DB.wpSortKey = key;
+        DB.wpSortDir = (key === "acronym" || key === "rapporteur_org") ? 1 : -1;
+      }
+      ["release_num", "acronym", "rapporteur_org", "completion_pct"].forEach(k => {
+        const el = document.getElementById("sortWp-" + k);
+        if (el) el.textContent = (k === DB.wpSortKey) ? (DB.wpSortDir > 0 ? "▴" : "▾") : "";
+      });
+      sortWpArray();
+      DB.wpPage = 1;
+      renderWpTable();
+    }
+
+    function sortWpArray() {
+      const k = DB.wpSortKey;
+      const dir = DB.wpSortDir;
+      DB.wpFiltered.sort((a, b) => {
+        if (k === "release_num" || k === "completion_pct") {
+          const d = (Number(a[k] || 0) - Number(b[k] || 0)) * dir;
+          if (d !== 0) return d;
+          return (Number(b.release_num || 0) - Number(a.release_num || 0)) || (a.status === "Completed" ? 1 : -1);
+        }
+        return String(a[k] || "").localeCompare(String(b[k] || ""), undefined, { numeric: true, sensitivity: "base" }) * dir;
+      });
+    }
+
+    function renderWpTable() {
+      const tbody = document.getElementById("wpTbody");
+      const total = DB.wpFiltered.length;
+      const openCnt = DB.wpFiltered.filter(x => x.status !== "Completed").length;
+      const meta = DB.workPlanMeta;
+      document.getElementById("wpStatusText").innerHTML =
+        `命中 <strong>${total}</strong> 条立项（其中在研/计划中 <strong>${openCnt}</strong> 条）` +
+        (meta ? ` · 数据源：<code>${esc(meta.source_file)}</code> · 更新于 ${esc(meta.updated_at)}` : "");
+
+      if (!DB.workItems.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-state">尚未检测到 <code>data/work_plan.json</code>，请先运行 <code>scripts/sync_work_plan_and_specs.py</code> 并推送。</td></tr>`;
+        document.getElementById("wpPagerInfo").textContent = "共 0 条";
+        document.getElementById("wpPageNum").textContent = "0 / 0";
         return;
       }
-      const isPlain = STATE.mode === "plain";
-      box.innerHTML = STATE.releases.map(r => {
-        const badgeCls = r.status === "Open" ? "tag-up" : "tag-end";
+      if (!total) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-state">当前筛选条件下无匹配立项，点击右上角「重置筛选」查看全部。</td></tr>`;
+        document.getElementById("wpPagerInfo").textContent = "共 0 条";
+        document.getElementById("wpPageNum").textContent = "0 / 0";
+        return;
+      }
+
+      const maxPage = Math.max(1, Math.ceil(total / DB.wpPageSize));
+      if (DB.wpPage > maxPage) DB.wpPage = maxPage;
+      const start = (DB.wpPage - 1) * DB.wpPageSize;
+      const slice = DB.wpFiltered.slice(start, start + DB.wpPageSize);
+
+      document.getElementById("wpPagerInfo").textContent = `显示第 ${start + 1} ~ ${Math.min(start + slice.length, total)} 条，共 ${total} 条`;
+      document.getElementById("wpPageNum").textContent = `${DB.wpPage} / ${maxPage}`;
+
+      tbody.innerHTML = slice.map(it => {
+        const uid = String(it.uid);
+        const safeUid = encodeURIComponent(uid);
+        const starred = DB.starredUids.has(uid);
+        const pct = Number(it.completion_pct || 0);
+        const fillCls = pct >= 100 ? "done" : (pct === 0 ? "plan" : "");
+        const wgsHtml = (it.lead_wg ? `<span class="tag tag-wg tag-wg-lead">${esc(it.lead_wg)}</span>` : `<span class="tag tag-wg">${esc(it.tsg)}</span>`) +
+          (it.supporting_wgs || []).slice(0, 4).map(w => `<span class="tag tag-wg">${esc(w)}</span>`).join("");
+        const specsArr = it.specs || [];
+        const specsHtml = specsArr.slice(0, 3).map(sp =>
+          `<span class="tag tag-spec" onclick="event.stopPropagation();openSpecDrawer(decodeURIComponent('${encodeURIComponent(sp)}'))">${esc(sp)}</span>`
+        ).join("") + (specsArr.length > 3 ? `<span class="sub-line">+${specsArr.length - 3}</span>` : (specsArr.length ? "" : `<span class="sub-line">-</span>`));
+
+        const mtArr = it.related_meetings || [];
+        const mtHtml = mtArr.slice(0, 2).map(mid => {
+          const mObj = DB.meetingById.get(mid);
+          const label = mObj ? (mObj.meeting_code || mid) : mid.replace("_", "#");
+          return `<a class="tag tag-mt" href="${esc(SCHEDULE_BASE + '?meeting=' + encodeURIComponent(mid))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(label)}</a>`;
+        }).join("") + (mtArr.length > 2 ? `<span class="sub-line">+${mtArr.length - 2}</span>` : (mtArr.length ? "" : `<span class="sub-line">-</span>`));
+
+        const domHtml = (it.tech_domains || []).slice(0, 3).map(did => domainBadgeHtml(did, true)).join("");
+        const noteMark = DB.notesMap[uid] ? ` <span title="已有本地批注" style="color:#d97706;">✎</span>` : "";
+
+        return `<tr onclick="openWiDrawer(decodeURIComponent('${safeUid}'))">
+          <td><button type="button" class="star-btn ${starred ? 'starred' : ''}" onclick="toggleStar(decodeURIComponent('${safeUid}'), event)" title="收藏到本地">${starred ? "★" : "☆"}</button></td>
+          <td><span class="tag ${relTagClass(it.release)}">${esc(it.release)}</span><div>${typeTagHtml(it.type)}</div></td>
+          <td>
+            <div class="mono-code">${esc(it.acronym)}${noteMark}</div>
+            <div class="sub-line">UID: ${esc(uid)}${it.wid_doc ? " · " + esc(it.wid_doc) : ""}</div>
+          </td>
+          <td class="title-cell">
+            <div class="wi-title">${esc(it.title)}</div>
+            <div style="margin-top:4px;">${domHtml}</div>
+          </td>
+          <td>${wgsHtml}</td>
+          <td title="${esc(it.rapporteur || '')}">
+            <div style="font-weight:600;color:var(--navy);">${esc(it.rapporteur_org || "-")}</div>
+            ${it.rapporteur && it.rapporteur !== it.rapporteur_org ? `<div class="sub-line">${esc(it.rapporteur.slice(0, 28))}</div>` : ""}
+          </td>
+          <td>
+            <div class="prog-wrap">
+              <div class="prog-top"><span>${pct}%</span><span>${it.finish_date ? esc(it.finish_date.slice(0, 7)) : ""}</span></div>
+              <div class="prog-bar"><div class="prog-fill ${fillCls}" style="width:${Math.min(100, Math.max(0, pct))}%"></div></div>
+            </div>
+          </td>
+          <td>${specsHtml}</td>
+          <td>${mtHtml}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function changeWpPageSize(val) { DB.wpPageSize = Number(val) || 50; DB.wpPage = 1; renderWpTable(); }
+    function goWpPage(delta) {
+      const maxPage = Math.max(1, Math.ceil(DB.wpFiltered.length / DB.wpPageSize));
+      const next = DB.wpPage + delta;
+      if (next >= 1 && next <= maxPage) { DB.wpPage = next; renderWpTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+
+    function resetWpFilters() {
+      ["wpQ", "wpRel", "wpTsg", "wpWg", "wpDom", "wpType", "wpStatus", "wpOrg"].forEach(id => { document.getElementById(id).value = ""; });
+      document.getElementById("wpHasMt").checked = false;
+      document.getElementById("wpStarOnly").checked = false;
+      refreshWpCascadingSelects();
+      applyWpFilters(true);
+    }
+
+    function quickWpPreset(preset) {
+      resetWpFilters();
+      if (preset === "rel20_open") {
+        document.getElementById("wpRel").value = "Rel-20";
+        document.getElementById("wpStatus").value = "OPEN";
+      } else if (preset === "6g") {
+        document.getElementById("wpDom").value = "6g-foundation";
+      } else if (preset === "aiml") {
+        document.getElementById("wpDom").value = "ai-ml";
+      } else if (preset === "sbi") {
+        document.getElementById("wpDom").value = "ran-cn-sbi";
+      } else if (preset === "isac") {
+        document.getElementById("wpDom").value = "isac-sensing";
+      } else if (preset === "ran2") {
+        document.getElementById("wpTsg").value = "RAN";
+        refreshWpCascadingSelects();
+        document.getElementById("wpWg").value = "RAN2";
+      } else if (preset === "ran3") {
+        document.getElementById("wpTsg").value = "RAN";
+        refreshWpCascadingSelects();
+        document.getElementById("wpWg").value = "RAN3";
+      }
+      refreshWpCascadingSelects();
+      applyWpFilters(true);
+    }
+
+    function copyWpTsv() {
+      if (!DB.wpFiltered.length) { showToast("当前没有可复制的数据"); return; }
+      const header = ["UID", "Release", "Type", "Acronym", "Title", "TSG", "Lead WG", "Supporting WGs", "Rapporteur Org", "Rapporteur", "Completion %", "Start", "Finish", "WID Doc", "Status Report", "Impacted Specs", "Tech Domains"];
+      const rows = DB.wpFiltered.slice(0, 2000).map(it => [
+        it.uid, it.release, it.type, it.acronym, it.title, it.tsg, it.lead_wg,
+        (it.supporting_wgs || []).join("; "), it.rapporteur_org, it.rapporteur,
+        it.completion_pct, it.start_date, it.finish_date, it.wid_doc, it.status_report,
+        (it.specs || []).join("; "), (it.tech_domains || []).join("; ")
+      ].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
+      copyText([header.join("\t"), ...rows].join("\n"), `已复制 ${rows.length} 条立项（可直接粘贴至 Excel）`);
+    }
+
+    /* ===== TAB 2: Specs Registry ===== */
+    function initSpecFilterOptions() {
+      const seriesMap = new Map();
+      const wgSet = new Set();
+      const relSet = new Set();
+
+      for (const sp of DB.specs) {
+        if (!seriesMap.has(sp.series)) seriesMap.set(sp.series, { cn: sp.series_cn, cnt: 0 });
+        seriesMap.get(sp.series).cnt++;
+        for (const w of (sp.wgs || [])) if (w) wgSet.add(w);
+        for (const r of (sp.releases || [])) if (r) relSet.add(r);
+      }
+
+      const sSel = document.getElementById("spSeries");
+      sSel.innerHTML = `<option value="">全部系列 (${seriesMap.size})</option>` +
+        [...seriesMap.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
+          .map(([s, info]) => `<option value="${esc(s)}">${esc(s)} 系列 — ${esc(info.cn.split("(")[0].trim())} (${info.cnt})</option>`).join("");
+
+      const wSel = document.getElementById("spWg");
+      wSel.innerHTML = `<option value="">全部工作组 (${wgSet.size})</option>` +
+        [...wgSet].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+          .map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join("");
+
+      const rSel = document.getElementById("spRel");
+      rSel.innerHTML = `<option value="">全部 Release</option>` +
+        [...relSet].sort((a, b) => parseInt(b.replace(/\D/g, "") || "0", 10) - parseInt(a.replace(/\D/g, "") || "0", 10))
+          .map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+
+      const dSel = document.getElementById("spDom");
+      dSel.innerHTML = `<option value="">全部技术赛道</option>` +
+        DB.taxonomy.map(d => `<option value="${esc(d.id)}">${esc(d.name_cn)} (${d.spec_count})</option>`).join("");
+    }
+
+    function applySpecFilters(resetPage) {
+      const qRaw = document.getElementById("spQ").value.trim().toLowerCase();
+      const qTokens = qRaw ? qRaw.split(/\s+/).filter(Boolean) : [];
+      const series = document.getElementById("spSeries").value;
+      const type = document.getElementById("spType").value;
+      const wg = document.getElementById("spWg").value;
+      const rel = document.getElementById("spRel").value;
+      const dom = document.getElementById("spDom").value;
+
+      const res = [];
+      for (const sp of DB.specs) {
+        if (series && sp.series !== series) continue;
+        if (type && sp.type !== type) continue;
+        if (wg && sp.wg !== wg && !(sp.wgs || []).includes(wg)) continue;
+        if (rel && !(sp.releases || []).includes(rel)) continue;
+        if (dom && !(sp.tech_domains || []).includes(dom)) continue;
+        if (qTokens.length) {
+          let ok = true;
+          for (const tk of qTokens) {
+            if (!sp._hay.includes(tk)) { ok = false; break; }
+          }
+          if (!ok) continue;
+        }
+        res.push(sp);
+      }
+
+      DB.spFiltered = res;
+      sortSpecsArray();
+      if (resetPage) DB.spPage = 1;
+      renderSpecsTable();
+    }
+
+    function sortSpecs(key) {
+      if (DB.spSortKey === key) DB.spSortDir *= -1;
+      else {
+        DB.spSortKey = key;
+        DB.spSortDir = key === "spec_no" ? 1 : -1;
+      }
+      ["spec_no", "latest_release_num", "wi_count"].forEach(k => {
+        const el = document.getElementById("sortSp-" + k);
+        if (el) el.textContent = (k === DB.spSortKey) ? (DB.spSortDir > 0 ? "▴" : "▾") : "";
+      });
+      sortSpecsArray();
+      DB.spPage = 1;
+      renderSpecsTable();
+    }
+
+    function sortSpecsArray() {
+      const k = DB.spSortKey;
+      const dir = DB.spSortDir;
+      DB.spFiltered.sort((a, b) => {
+        if (k === "spec_no") return String(a.spec_no).localeCompare(String(b.spec_no), undefined, { numeric: true }) * dir;
+        const d = (Number(a[k] || 0) - Number(b[k] || 0)) * dir;
+        return d !== 0 ? d : String(a.spec_no).localeCompare(String(b.spec_no), undefined, { numeric: true });
+      });
+    }
+
+    function renderSpecsTable() {
+      const tbody = document.getElementById("spTbody");
+      const total = DB.spFiltered.length;
+      const tsCnt = DB.spFiltered.filter(x => x.type === "TS").length;
+      const trCnt = total - tsCnt;
+      document.getElementById("spStatusText").innerHTML =
+        `命中 <strong>${total}</strong> 份规范（TS <strong>${tsCnt}</strong> / TR <strong>${trCnt}</strong>）` +
+        (DB.specsMeta ? ` · 更新于 ${esc(DB.specsMeta.updated_at)}` : "");
+
+      if (!DB.specs.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">尚未检测到 <code>data/specs_registry.json</code>。</td></tr>`;
+        return;
+      }
+      if (!total) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">当前筛选条件下无匹配规范。</td></tr>`;
+        document.getElementById("spPagerInfo").textContent = "共 0 份";
+        document.getElementById("spPageNum").textContent = "0 / 0";
+        return;
+      }
+
+      const maxPage = Math.max(1, Math.ceil(total / DB.spPageSize));
+      if (DB.spPage > maxPage) DB.spPage = maxPage;
+      const start = (DB.spPage - 1) * DB.spPageSize;
+      const slice = DB.spFiltered.slice(start, start + DB.spPageSize);
+
+      document.getElementById("spPagerInfo").textContent = `显示第 ${start + 1} ~ ${Math.min(start + slice.length, total)} 份，共 ${total} 份`;
+      document.getElementById("spPageNum").textContent = `${DB.spPage} / ${maxPage}`;
+
+      tbody.innerHTML = slice.map(sp => {
+        const safeNo = encodeURIComponent(sp.spec_no);
+        const typeCls = sp.type === "TR" ? "tag-tr" : "tag-ts";
+        const wgsHtml = (sp.wgs || []).slice(0, 4).map((w, i) => `<span class="tag tag-wg ${i === 0 ? 'tag-wg-lead' : ''}">${esc(w)}</span>`).join("") || `<span class="sub-line">-</span>`;
+        const relsHtml = (sp.releases || []).slice(0, 5).map(r => `<span class="tag ${relTagClass(r)}">${esc(r)}</span>`).join("");
+        const wiPreview = (sp.wi_refs || []).slice(0, 2).map(w =>
+          `<div style="margin-bottom:2px;"><span class="mono-code" style="font-size:11.5px;">${esc(w.acronym)}</span> <span class="sub-line">(${esc(w.release)}) ${esc((w.title || "").slice(0, 56))}</span></div>`
+        ).join("");
+        const domHtml = (sp.tech_domains || []).slice(0, 2).map(d => domainBadgeHtml(d, true)).join("");
+
+        return `<tr onclick="openSpecDrawer(decodeURIComponent('${safeNo}'))">
+          <td><span class="tag ${typeCls}">${esc(sp.type)}</span> <span class="mono-code">${esc(sp.spec_no)}</span></td>
+          <td><div style="font-weight:600;color:var(--text-2);">${esc(sp.series)} 系列</div><div class="sub-line">${esc(sp.series_cn)}</div></td>
+          <td>${wgsHtml}</td>
+          <td>${relsHtml}</td>
+          <td><span class="tag">${sp.wi_count} 项</span></td>
+          <td>${wiPreview}${sp.wi_count > 2 ? `<div class="sub-line">点击展开全部 ${sp.wi_count} 项关联课题 →</div>` : ""}</td>
+          <td>${domHtml}</td>
+          <td><a class="btn btn-sm" style="text-decoration:none;" href="${esc(sp.ftp_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">FTP ↗</a></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function goSpecPage(delta) {
+      const maxPage = Math.max(1, Math.ceil(DB.spFiltered.length / DB.spPageSize));
+      const next = DB.spPage + delta;
+      if (next >= 1 && next <= maxPage) { DB.spPage = next; renderSpecsTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+
+    function resetSpecFilters() {
+      ["spQ", "spSeries", "spType", "spWg", "spRel", "spDom"].forEach(id => { document.getElementById(id).value = ""; });
+      applySpecFilters(true);
+    }
+
+    function copySpecsTsv() {
+      if (!DB.spFiltered.length) { showToast("当前没有可复制的规范"); return; }
+      const header = ["Type", "Spec No", "Series", "Primary WG", "All WGs", "Releases", "WI Count", "Top Acronym", "FTP URL"];
+      const rows = DB.spFiltered.map(sp => [
+        sp.type, sp.spec_no, sp.series_cn, sp.wg, (sp.wgs || []).join("; "),
+        (sp.releases || []).join("; "), sp.wi_count,
+        (sp.wi_refs && sp.wi_refs[0] ? sp.wi_refs[0].acronym : ""), sp.ftp_url
+      ].map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t"));
+      copyText([header.join("\t"), ...rows].join("\n"), `已复制 ${rows.length} 份规范（可直接粘贴至 Excel）`);
+    }
+
+    /* ===== TAB 3: Industry Tech Taxonomy & Evolution Radar ===== */
+    function renderTaxonomySidebar() {
+      const box = document.getElementById("taxSidebar");
+      if (!DB.taxonomy.length) {
+        box.innerHTML = `<div class="empty-state">尚未检测到 <code>data/tech_taxonomy.json</code>。</div>`;
+        return;
+      }
+      const groups = new Map();
+      for (const d of DB.taxonomy) {
+        const g = d.group || "其他";
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(d);
+      }
+      let html = "";
+      for (const [grp, list] of groups.entries()) {
+        html += `<div class="tax-group-hd">${esc(grp)}</div>`;
+        html += list.map(d => {
+          const active = d.id === DB.activeDomainId ? "active" : "";
+          const safeId = encodeURIComponent(d.id);
+          return `<button type="button" class="tax-nav-item ${active}" onclick="selectDomain(decodeURIComponent('${safeId}'), true)">
+            <div class="tax-nav-top">
+              <span class="tax-dot" style="background:${esc(d.color || '#475569')}"></span>
+              <span class="tax-name">${esc(d.name_cn)}</span>
+              <span class="tax-counts">${d.wi_count}</span>
+            </div>
+            <div class="tax-en">${esc(d.name_en)} · 在研 ${d.active_wi_count} · 规范 ${d.spec_count}</div>
+          </button>`;
+        }).join("");
+      }
+      box.innerHTML = html;
+    }
+
+    function selectDomain(did, updateHash) {
+      if (!DB.domainById.has(did)) return;
+      DB.activeDomainId = did;
+      DB.taxRelFilter = "";
+      if (updateHash) history.replaceState(null, "", "#taxonomy:" + encodeURIComponent(did));
+      renderTaxonomySidebar();
+      renderTaxonomyDetail();
+    }
+
+    function jumpToTaxonomy(did) {
+      switchTab("tax");
+      selectDomain(did, true);
+    }
+
+    function jumpToWpWithFilter(opts) {
+      switchTab("wp");
+      resetWpFilters();
+      if (opts.domain) document.getElementById("wpDom").value = opts.domain;
+      if (opts.release) document.getElementById("wpRel").value = opts.release;
+      if (opts.status) document.getElementById("wpStatus").value = opts.status;
+      refreshWpCascadingSelects();
+      if (opts.wg) document.getElementById("wpWg").value = opts.wg;
+      if (opts.org) document.getElementById("wpOrg").value = opts.org;
+      applyWpFilters(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToWpByRadarOrg(idx) {
+      const org = DB.radarOrgList[idx];
+      if (org) jumpToWpWithFilter({ domain: DB.activeDomainId, org });
+    }
+
+    function jumpToSpecsWithDomain(did) {
+      switchTab("specs");
+      resetSpecFilters();
+      document.getElementById("spDom").value = did;
+      applySpecFilters(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setTaxRelFilter(rel) {
+      DB.taxRelFilter = rel;
+      renderTaxonomyDetail();
+    }
+
+    function toggleTaxOnlyActive(checked) {
+      DB.taxOnlyActive = Boolean(checked);
+      renderTaxonomyDetail();
+    }
+
+    function renderTaxonomyDetail() {
+      const box = document.getElementById("taxMain");
+      const d = DB.domainById.get(DB.activeDomainId);
+      if (!d) {
+        box.innerHTML = `<div class="panel-box empty-state">请选择左侧赛道。</div>`;
+        return;
+      }
+
+      const safeDid = encodeURIComponent(d.id);
+      const color = d.color || "#1d4ed8";
+      const relEntries = Object.entries(d.releases || {});
+      const maxRelVal = Math.max(1, ...relEntries.map(x => x[1]));
+      const wgEntries = d.top_wgs || [];
+      const maxWgVal = Math.max(1, ...wgEntries.map(x => x.count));
+      const orgEntries = d.top_orgs || [];
+      DB.radarOrgList = orgEntries.map(x => x.org);
+      const maxOrgVal = Math.max(1, ...orgEntries.map(x => x.count));
+
+      let domWis = DB.workItems.filter(it => (it.tech_domains || []).includes(d.id));
+      if (DB.taxOnlyActive) domWis = domWis.filter(it => it.status !== "Completed");
+      if (DB.taxRelFilter) domWis = domWis.filter(it => it.release === DB.taxRelFilter);
+
+      const domSpecs = DB.specs.filter(sp => (sp.tech_domains || []).includes(d.id)).slice(0, 24);
+
+      const relBarsHtml = relEntries.length ? relEntries.map(([r, c]) => `
+        <div class="hbar-row" onclick="jumpToWpWithFilter({domain:decodeURIComponent('${safeDid}'), release:decodeURIComponent('${encodeURIComponent(r)}')})" title="点击在立项库查看 ${esc(r)}">
+          <div class="hbar-lbl">${esc(r)}</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:${Math.round(c / maxRelVal * 100)}%;background:${color};"></div></div>
+          <div class="hbar-val">${c}</div>
+        </div>`).join("") : `<div class="sub-line">暂无数据</div>`;
+
+      const wgBarsHtml = wgEntries.length ? wgEntries.map(x => `
+        <div class="hbar-row" onclick="jumpToWpWithFilter({domain:decodeURIComponent('${safeDid}'), wg:decodeURIComponent('${encodeURIComponent(x.wg)}')})" title="点击在立项库查看 ${esc(x.wg)}">
+          <div class="hbar-lbl">${esc(x.wg)}</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:${Math.round(x.count / maxWgVal * 100)}%;background:#0284c7;"></div></div>
+          <div class="hbar-val">${x.count}</div>
+        </div>`).join("") : `<div class="sub-line">暂无数据</div>`;
+
+      const orgBarsHtml = orgEntries.length ? orgEntries.map((x, idx) => `
+        <div class="hbar-row" onclick="jumpToWpByRadarOrg(${idx})" title="点击在立项库查看 ${esc(x.org)}">
+          <div class="hbar-lbl">${esc(x.org)}</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:${Math.round(x.count / maxOrgVal * 100)}%;background:#0f766e;"></div></div>
+          <div class="hbar-val">${x.count}</div>
+        </div>`).join("") : `<div class="sub-line">暂无数据</div>`;
+
+      const specChipsHtml = domSpecs.length
+        ? domSpecs.map(sp => `<span class="tag tag-spec" onclick="openSpecDrawer(decodeURIComponent('${encodeURIComponent(sp.spec_no)}'))">${esc(sp.type)} ${esc(sp.spec_no)}</span>`).join("")
+        : (d.sample_specs || []).map(s => `<span class="tag tag-spec" onclick="openSpecDrawer(decodeURIComponent('${encodeURIComponent(s)}'))">${esc(s)}</span>`).join("");
+
+      const relFilterChips = [`<button type="button" class="q-chip ${!DB.taxRelFilter ? 'active' : ''}" onclick="setTaxRelFilter('')">全部版本</button>`]
+        .concat(relEntries.map(([r, c]) =>
+          `<button type="button" class="q-chip ${DB.taxRelFilter === r ? 'active' : ''}" onclick="setTaxRelFilter(decodeURIComponent('${encodeURIComponent(r)}'))">${esc(r)} (${c})</button>`
+        )).join("");
+
+      const wiRowsHtml = domWis.slice(0, 40).map(it => {
+        const pct = Number(it.completion_pct || 0);
+        const fillCls = pct >= 100 ? "done" : (pct === 0 ? "plan" : "");
+        return `<tr onclick="openWiDrawer(decodeURIComponent('${encodeURIComponent(it.uid)}'))">
+          <td style="width:76px;"><span class="tag ${relTagClass(it.release)}">${esc(it.release)}</span></td>
+          <td style="width:170px;"><div class="mono-code">${esc(it.acronym)}</div><div class="sub-line">${esc(it.lead_wg || it.tsg)}</div></td>
+          <td><div class="wi-title">${esc(it.title)}</div></td>
+          <td style="width:120px;">${esc(it.rapporteur_org || "-")}</td>
+          <td style="width:86px;">
+            <div class="prog-top"><span>${pct}%</span></div>
+            <div class="prog-bar"><div class="prog-fill ${fillCls}" style="width:${pct}%"></div></div>
+          </td>
+        </tr>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="tax-hero" style="border-left-color:${color};">
+          <div class="tax-hero-top">
+            <div>
+              <h2>${esc(d.name_cn)}</h2>
+              <div class="tax-hero-en">${esc(d.name_en)} · 分组：${esc(d.group)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="jumpToWpWithFilter({domain:decodeURIComponent('${safeDid}')})">在立项库全量筛选 →</button>
+              <button type="button" class="btn" onclick="jumpToSpecsWithDomain(decodeURIComponent('${safeDid}'))">查看关联规范 (${d.spec_count}) →</button>
+            </div>
+          </div>
+          <p>${esc(d.description)}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="tag">立项总数 ${d.wi_count}</span>
+            <span class="tag tag-live">在研 / 计划中 ${d.active_wi_count}</span>
+            <span class="tag tag-ts">涉及规范 ${d.spec_count} 份</span>
+          </div>
+        </div>
+
+        <div class="radar-grid">
+          <div class="radar-card"><h3>跨 Release 演进 <span class="sub-line">点击钻取</span></h3>${relBarsHtml}</div>
+          <div class="radar-card"><h3>跨工作组协同 (Top WGs) <span class="sub-line">点击钻取</span></h3>${wgBarsHtml}</div>
+          <div class="radar-card"><h3>牵头机构分布 (Top Orgs) <span class="sub-line">点击钻取</span></h3>${orgBarsHtml}</div>
+        </div>
+
+        <div class="radar-card">
+          <h3>核心关联规范（点击查看反向立项族谱）</h3>
+          <div>${specChipsHtml || '<span class="sub-line">暂无关联规范</span>'}</div>
+        </div>
+
+        <div class="panel-box">
+          <div class="status-bar">
+            <div class="quick-chips">
+              <strong>本赛道重点立项（${domWis.length} 项）</strong>
+              ${relFilterChips}
+            </div>
+            <label class="f-check">
+              <input type="checkbox" ${DB.taxOnlyActive ? "checked" : ""} onchange="toggleTaxOnlyActive(this.checked)" />
+              仅看在研/未完成
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="db-table">
+              <thead><tr><th>Release</th><th>Acronym / WG</th><th>课题标题</th><th>牵头机构</th><th>进度</th></tr></thead>
+              <tbody>${wiRowsHtml || '<tr><td colspan="5" class="empty-state">当前条件下暂无立项</td></tr>'}</tbody>
+            </table>
+          </div>
+          ${domWis.length > 40 ? `<div class="pager"><span>仅展示前 40 条（按最新版本与在研优先排序）</span><button type="button" class="btn btn-sm btn-primary" onclick="jumpToWpWithFilter({domain:decodeURIComponent('${safeDid}'), release:DB.taxRelFilter, status:DB.taxOnlyActive ? 'OPEN' : ''})">在立项库查看全部 ${domWis.length} 条 →</button></div>` : ""}
+        </div>
+      `;
+    }
+
+    /* ===== TAB 4: Releases, Schedules & News ===== */
+    function renderReleases() {
+      const box = document.getElementById("releasesGrid");
+      if (!DB.releases.length) {
+        box.innerHTML = `<div class="info-card"><div class="sub-line">暂无已同步 Release 里程碑数据。</div></div>`;
+        return;
+      }
+      const isPlain = DB.mode === "plain";
+      box.innerHTML = DB.releases.map(r => {
+        const stCls = r.status === "Open" ? "tag-up" : "tag-end";
         const sum = isPlain ? (r.summary_plain || r.summary_tech || "") : (r.summary_tech || r.summary_plain || "");
         const meta = isPlain
           ? `${r.marker || ""}（${r.status_cn || r.status}）`
           : `${r.status} · Stage 3: ${r.stage3_freeze || "-"} · ASN.1: ${r.asn1_freeze || "-"}`;
-        const href = r.guide_url || `guide.html#${r.id}`;
-        const chips = !isPlain && (r.highlights || []).length
-          ? `<div class="tech-row"><span>重点：${esc(r.highlights.join(" / "))}</span></div>`
-          : "";
-        return `<a class="card card-link" href="${esc(href)}">
-          <div><span class="tag">${esc(r.code)}</span><span class="tag ${badgeCls}">${esc(r.status_cn || r.status)}</span><span class="meta">${esc(meta)}</span></div>
-          <div class="summary">${esc(sum)}</div>
-          ${chips}
+        const hi = !isPlain && (r.highlights || []).length ? `<div class="tech-row"><span>重点：${esc(r.highlights.join(" / "))}</span></div>` : "";
+        return `<a class="info-card" href="${esc(r.guide_url || ('guide.html#' + r.id))}">
+          <div><span class="tag ${relTagClass(r.code)}">${esc(r.code)}</span><span class="tag ${stCls}">${esc(r.status_cn || r.status)}</span> <span class="sub-line">${esc(meta)}</span></div>
+          <div style="font-size:12.5px;color:var(--text-2);">${esc(sum)}</div>
+          ${hi}
         </a>`;
       }).join("");
+    }
+
+    function setMtFilter(phase, btn) {
+      DB.mtPhaseFilter = phase;
+      document.querySelectorAll("#mtFilterChips .q-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderMeetings();
+    }
+
+    function renderMeetings() {
+      const box = document.getElementById("meetingsGrid");
+      const today = getTodayYmd();
+      let list = DB.manifest.slice();
+      if (DB.mtPhaseFilter !== "all") {
+        list = list.filter(m => getMeetingPhase(m, today) === DB.mtPhaseFilter);
+      }
+      if (!list.length) {
+        box.innerHTML = `<div class="info-card"><div class="sub-line">当前分类下暂无会议日程。</div></div>`;
+        return;
+      }
+      box.innerHTML = list.map(m => {
+        const ph = getMeetingPhase(m, today);
+        const badge = ph === "live" ? `<span class="tag tag-live">Live</span>`
+          : (ph === "upcoming" ? `<span class="tag tag-up">Upcoming</span>` : `<span class="tag tag-end">Ended</span>`);
+        const href = `${SCHEDULE_BASE}?meeting=${encodeURIComponent(m.id)}`;
+        return `<a class="info-card" href="${esc(href)}" target="_blank" rel="noopener">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="mono-code" style="font-size:13.5px;">${esc(m.meeting_code || m.id)}</span>
+            <div><span class="tag tag-wg tag-wg-lead">${esc(m.wg_name || "")}</span>${badge}</div>
+          </div>
+          <div class="sub-line">${esc(m.start_date || "")}${m.end_date ? " ~ " + esc(m.end_date) : ""} · ${esc(m.location || "3GPP")}</div>
+          <div class="tech-row"><span>${m.item_count || 0} 条议程</span><span>打开日程表 ↗</span></div>
+        </a>`;
+      }).join("");
+    }
+
+    function toggleShowAllNews() {
+      DB.showAllNews = !DB.showAllNews;
+      renderNews();
     }
 
     function renderNews() {
       const box = document.getElementById("newsGrid");
       const moreWrap = document.getElementById("newsMoreWrap");
       const btnMore = document.getElementById("btnToggleNews");
-      if (!STATE.news.length) {
-        box.innerHTML = `<div class="card"><div class="meta">暂无已同步新闻，运行 <code>scripts/sync_3gpp_news.py</code> 后将自动填充。</div></div>`;
+      if (!DB.news.length) {
+        box.innerHTML = `<div class="info-card"><div class="sub-line">暂无已同步的官方新闻。</div></div>`;
         moreWrap.style.display = "none";
         return;
       }
-      const isPlain = STATE.mode === "plain";
-      const list = STATE.showAllNews ? STATE.news : STATE.news.slice(0, 9);
-      moreWrap.style.display = STATE.news.length > 9 ? "block" : "none";
-      btnMore.textContent = STATE.showAllNews ? "收起新闻列表" : `展开全部 ${STATE.news.length} 条新闻`;
+      const isPlain = DB.mode === "plain";
+      const list = DB.showAllNews ? DB.news : DB.news.slice(0, 6);
+      moreWrap.style.display = DB.news.length > 6 ? "block" : "none";
+      btnMore.textContent = DB.showAllNews ? "收起动态列表" : `展开全部 ${DB.news.length} 条官方动态`;
 
       box.innerHTML = list.map(n => {
         const tagsHtml = (n.tags || ["3GPP"]).map(t => `<span class="tag">${esc(isPlain ? (TAG_CN[t] || t) : t)}</span>`).join("");
-
         if (isPlain) {
-          const hasPlain = Boolean(n.summary_plain);
-          const displayTitle = n.title_cn || n.title;
-          const sum = n.summary_plain || "中文导读待同步，点击标题查看 3GPP 官方原文。";
-          const pendingBadge = hasPlain ? "" : `<span class="tag tag-pending">待同步</span>`;
-          return `<div class="card news-card${hasPlain ? "" : " is-pending"}">
-            <div>${tagsHtml}${pendingBadge}${n.date ? `<span class="meta">${esc(n.date)}</span>` : ""}</div>
-            <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(displayTitle)}</a></h3>
-            <div class="summary">${esc(sum)}</div>
+          const hasP = Boolean(n.summary_plain);
+          return `<div class="info-card news-card">
+            <div>${tagsHtml}${hasP ? "" : '<span class="tag tag-pending">待同步</span>'}<span class="sub-line">${esc(n.date || "")}</span></div>
+            <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title_cn || n.title)}</a></h3>
+            <div style="font-size:12.5px;color:var(--text-2);">${esc(n.summary_plain || "中文导读待同步，点击标题查看官方原文。")}</div>
           </div>`;
         }
-
-        const hasTech = Boolean(n.summary_tech);
-        const refsHtml = (n.refs || []).map(r => `<span class="tag tag-ref">${esc(r)}</span>`).join("");
-        const pendingBadge = hasTech ? "" : `<span class="tag tag-pending">待同步</span>`;
-        const sum = n.summary_tech || "专业摘要待同步，点击右下角直达 3GPP 官方原文。";
-        const ptsArr = n.tech_points || [];
-        const ptsTotalLen = ptsArr.join("").length;
-        // 简短要点直接展开，超长旧要点默认折叠，兼顾“一眼看干货”和页面齐整度
-        const openAttr = ptsTotalLen <= 150 ? " open" : "";
-        const ptsHtml = ptsArr.length
-          ? `<details class="tech-details"${openAttr}>
-               <summary>技术要点（${ptsArr.length} 条）</summary>
-               <ul class="tech-points">${ptsArr.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>
-             </details>`
-          : "";
-        return `<div class="card news-card${hasTech ? "" : " is-pending"}">
-          <div>${tagsHtml}${refsHtml}${pendingBadge}</div>
+        const hasT = Boolean(n.summary_tech);
+        const refsHtml = (n.refs || []).map(r => `<span class="tag tag-rel">${esc(r)}</span>`).join("");
+        const pts = n.tech_points || [];
+        const openAttr = pts.join("").length <= 150 ? " open" : "";
+        const ptsHtml = pts.length ? `<details class="tech-details"${openAttr}><summary>技术要点（${pts.length} 条）</summary><ul class="tech-points">${pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : "";
+        return `<div class="info-card news-card">
+          <div>${tagsHtml}${refsHtml}${hasT ? "" : '<span class="tag tag-pending">待同步</span>'}</div>
           <h3><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
-          ${n.title_cn ? `<div class="sub-title">中文速览：${esc(n.title_cn)}</div>` : ""}
-          <div class="summary">${esc(sum)}</div>
+          ${n.title_cn ? `<div class="sub-line">中文速览：${esc(n.title_cn)}</div>` : ""}
+          <div style="font-size:12.5px;color:var(--text-2);">${esc(n.summary_tech || "专业摘要待同步，请查看官方原文。")}</div>
           ${ptsHtml}
-          <div class="tech-row">
-            <span>发布：${esc(n.date || "3GPP 官网")} · 标签：${esc((n.tags || []).join(" / "))}</span>
-            <a href="${esc(n.url)}" target="_blank" rel="noopener">原文 →</a>
-          </div>
+          <div class="tech-row"><span>${esc(n.date || "3GPP 官网")}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">原文 ↗</a></div>
         </div>`;
       }).join("");
     }
 
-    function runSearch(qRaw) {
-      const q = (qRaw || "").trim().toLowerCase();
-      const box = document.getElementById("searchResults");
-      if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
-      const hits = STATE.index.filter(x => `${x.title} ${x.tag} ${x.summary}`.toLowerCase().includes(q)).slice(0, 8);
-      box.style.display = "block";
-      if (!hits.length) {
-        box.innerHTML = `<div class="card" style="color:#334155;"><div class="meta">未找到匹配 “${esc(qRaw)}” 的公开结果</div></div>`;
+    /* ===== Right Slide-Over Detail Drawer (WI & Spec with Navigation Stack) ===== */
+    function openDrawerShell(title, entryObj, pushStack) {
+      if (pushStack) DB.drawerStack.push(entryObj);
+      document.getElementById("drHeadTitle").textContent = title;
+      document.getElementById("drBackBtn").style.display = DB.drawerStack.length > 1 ? "inline-block" : "none";
+      document.getElementById("drawerBackdrop").classList.add("open");
+      const dr = document.getElementById("detailDrawer");
+      dr.classList.add("open");
+      dr.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      DB.drawerStack = [];
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      const dr = document.getElementById("detailDrawer");
+      dr.classList.remove("open");
+      dr.setAttribute("aria-hidden", "true");
+    }
+
+    function drawerGoBack() {
+      if (DB.drawerStack.length <= 1) { closeDrawer(); return; }
+      DB.drawerStack.pop();
+      const prev = DB.drawerStack[DB.drawerStack.length - 1];
+      if (prev.kind === "wi") openWiDrawer(prev.id, false);
+      else if (prev.kind === "spec") openSpecDrawer(prev.id, false);
+    }
+
+    function openWiDrawer(uid, pushStack = true) {
+      const it = DB.wiByUid.get(String(uid));
+      if (!it) { showToast(`未找到立项 UID: ${uid}`); return; }
+      const safeUid = encodeURIComponent(it.uid);
+      history.replaceState(null, "", "#wi:" + safeUid);
+      openDrawerShell(`${it.acronym} (UID ${it.uid})`, { kind: "wi", id: String(uid) }, pushStack);
+
+      const starred = DB.starredUids.has(String(it.uid));
+      const pct = Number(it.completion_pct || 0);
+      const fillCls = pct >= 100 ? "done" : (pct === 0 ? "plan" : "");
+
+      const parentIt = it.parent_uid ? DB.wiByUid.get(String(it.parent_uid)) : null;
+      const children = DB.childrenByParent.get(String(it.uid)) || [];
+
+      const specsHtml = (it.specs || []).length
+        ? (it.specs || []).map(spNo => {
+            const spObj = DB.specByNo.get(spNo);
+            const ftp = spObj ? spObj.ftp_url : `https://www.3gpp.org/ftp/Specs/archive/${spNo.split('.')[0]}_series/${spNo}/`;
+            return `<div class="rel-item-row" onclick="openSpecDrawer(decodeURIComponent('${encodeURIComponent(spNo)}'))">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div><span class="tag ${spObj && spObj.type === 'TR' ? 'tag-tr' : 'tag-ts'}">${esc(spObj ? spObj.type : 'SPEC')}</span> <span class="mono-code">${esc(spNo)}</span> ${spObj && spObj.wg ? `<span class="tag tag-wg">${esc(spObj.wg)}</span>` : ""}</div>
+                <a class="btn btn-sm" style="text-decoration:none;" href="${esc(ftp)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">FTP ↗</a>
+              </div>
+              ${spObj ? `<div class="sub-line">${esc(spObj.series_cn)} · 共关联 ${spObj.wi_count} 个立项（点击反查）</div>` : ""}
+            </div>`;
+          }).join("")
+        : `<div class="sub-line">Work Plan 暂未登记受影响规范。</div>`;
+
+      const mtHtml = (it.related_meetings || []).length
+        ? (it.related_meetings || []).map(mid => {
+            const m = DB.meetingById.get(mid);
+            const code = m ? (m.meeting_code || mid) : mid.replace("_", "#");
+            const meta = m ? `${m.start_date || ""} ~ ${m.end_date || ""} · ${m.location || "3GPP"} · ${m.item_count || 0} 条日程` : "查看会议日程";
+            return `<a class="rel-item-row" style="display:block;text-decoration:none;color:inherit;" href="${esc(SCHEDULE_BASE + '?meeting=' + encodeURIComponent(mid))}" target="_blank" rel="noopener">
+              <div style="display:flex;justify-content:space-between;">
+                <span class="mono-code">${esc(code)}</span>
+                <span style="color:var(--primary);font-size:11.5px;font-weight:600;">打开日程表 ↗</span>
+              </div>
+              <div class="sub-line">${esc(meta)}</div>
+            </a>`;
+          }).join("")
+        : `<div class="sub-line">当前纳管会议日程中暂未直接匹配到此 Acronym/规范号。</div>`;
+
+      let treeHtml = "";
+      if (parentIt || children.length) {
+        treeHtml = `<div class="dr-sec">
+          <div class="dr-sec-hd">立项层级关系 (Parent / Child)</div>
+          ${parentIt ? `<div class="sub-line" style="margin-bottom:4px;">上级 Feature / 父立项：</div>
+            <div class="rel-item-row" onclick="openWiDrawer(decodeURIComponent('${encodeURIComponent(parentIt.uid)}'))">
+              <span class="tag ${relTagClass(parentIt.release)}">${esc(parentIt.release)}</span>
+              <span class="mono-code">${esc(parentIt.acronym)}</span> — ${esc(parentIt.title)}
+            </div>` : ""}
+          ${children.length ? `<div class="sub-line" style="margin:6px 0 4px;">下级子立项（${children.length} 项）：</div>` +
+            children.slice(0, 12).map(ch => `
+              <div class="rel-item-row" onclick="openWiDrawer(decodeURIComponent('${encodeURIComponent(ch.uid)}'))">
+                <span class="tag tag-wg">${esc(ch.lead_wg || ch.tsg)}</span>
+                <span class="mono-code">${esc(ch.acronym)}</span> (${ch.completion_pct}%) — ${esc(ch.title)}
+              </div>`).join("") : ""}
+        </div>`;
+      }
+
+      DB.currentCopyText = `[${it.release}] ${it.acronym} (UID:${it.uid}, ${it.lead_wg || it.tsg}, ${it.rapporteur_org || "N/A"}, ${pct}%${it.wid_doc ? ", " + it.wid_doc : ""}): ${it.title}`;
+      DB.currentCopyMsg = "已复制课题引用摘要";
+      const existingNote = DB.notesMap[String(it.uid)] || "";
+
+      document.getElementById("drBody").innerHTML = `
+        <div>
+          <div style="margin-bottom:6px;">
+            <span class="tag ${relTagClass(it.release)}">${esc(it.release)}</span>
+            ${typeTagHtml(it.type)}
+            <span class="tag ${it.status === 'Completed' ? 'tag-live' : 'tag-up'}">${esc(it.status)} · ${pct}%</span>
+            ${it.wid_doc ? `<span class="tag tag-wg">WID: ${esc(it.wid_doc)}</span>` : ""}
+            ${it.status_report ? `<span class="tag tag-wg">SR: ${esc(it.status_report)}</span>` : ""}
+          </div>
+          <h2 style="margin:0 0 8px;font-size:16px;line-height:1.4;color:var(--navy);">${esc(it.title)}</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            ${(it.tech_domains || []).map(d => domainBadgeHtml(d, true)).join("")}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="drStarBtn" data-uid="${esc(it.uid)}" class="btn btn-sm" onclick="toggleStar(decodeURIComponent('${safeUid}'))">${starred ? "★ 已收藏" : "☆ 收藏课题"}</button>
+            <button type="button" class="btn btn-sm" onclick="copyCurrentDrawerCitation()">复制引用信息</button>
+          </div>
+        </div>
+
+        <div class="dr-sec">
+          <div class="dr-sec-hd">元数据与进度</div>
+          <div class="kv-grid">
+            <div><div class="kv-lbl">主责工作组 (Lead WG)</div><div class="kv-val">${esc(it.lead_wg || "-")} (${esc(it.tsg)})</div></div>
+            <div><div class="kv-lbl">协同工作组 (Supporting)</div><div class="kv-val">${esc((it.supporting_wgs || []).join(", ") || "-")}</div></div>
+            <div><div class="kv-lbl">牵头机构 / Rapporteur</div><div class="kv-val">${esc(it.rapporteur_org || "-")}${it.rapporteur && it.rapporteur !== it.rapporteur_org ? ` (${esc(it.rapporteur)})` : ""}</div></div>
+            <div><div class="kv-lbl">起止周期</div><div class="kv-val">${esc(it.start_date || "-")} ~ ${esc(it.finish_date || "-")}</div></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div class="prog-top"><span>当前完成度</span><strong>${pct}%</strong></div>
+            <div class="prog-bar" style="height:8px;"><div class="prog-fill ${fillCls}" style="width:${pct}%"></div></div>
+          </div>
+        </div>
+
+        <div class="dr-sec">
+          <div class="dr-sec-hd">关联规范族谱 (${(it.specs || []).length} 份)</div>
+          ${specsHtml}
+        </div>
+
+        <div class="dr-sec">
+          <div class="dr-sec-hd">近期关联会议日程 (${(it.related_meetings || []).length} 场)</div>
+          ${mtHtml}
+        </div>
+
+        ${treeHtml}
+
+        <div class="dr-sec">
+          <div class="dr-sec-hd">个人本地研判批注 <span style="font-weight:500;text-transform:none;">仅存当前浏览器</span></div>
+          <textarea id="drNoteArea" class="note-area" placeholder="记录本课题的核心分歧点、阵营立场、专利或提案切入点...">${esc(existingNote)}</textarea>
+          <div style="margin-top:6px;text-align:right;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="saveWiNoteFromDrawer(decodeURIComponent('${safeUid}'))">保存批注</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openSpecDrawer(specNo, pushStack = true) {
+      const sp = DB.specByNo.get(String(specNo));
+      if (!sp) {
+        const ftp = `https://www.3gpp.org/ftp/Specs/archive/${String(specNo).split('.')[0]}_series/${specNo}/`;
+        window.open(ftp, "_blank", "noopener");
         return;
       }
-      box.innerHTML = `<div class="card" style="color:#1e293b;gap:8px;">` + hits.map(h => {
-        const href = normalizeSearchUrl(h.url);
-        const isExt = /^https?:\/\//i.test(href);
-        return `<div style="border-bottom:1px solid #eef2f6;padding-bottom:6px;">
-          <span class="tag">${esc(h.tag || h.type)}</span>
-          <a href="${esc(href)}" ${isExt ? 'target="_blank" rel="noopener"' : ''} style="font-weight:700;color:#0f172a;text-decoration:none;">${esc(h.title)}</a>
-          <div class="meta">${esc(h.date || "")} ${esc(h.summary || "")}</div>
-        </div>`;
-      }).join("") + `</div>`;
+      const safeNo = encodeURIComponent(sp.spec_no);
+      history.replaceState(null, "", "#spec:" + safeNo);
+      openDrawerShell(`${sp.type} ${sp.spec_no}`, { kind: "spec", id: String(specNo) }, pushStack);
+
+      DB.currentCopyText = `${sp.type} ${sp.spec_no} (${sp.ftp_url})`;
+      DB.currentCopyMsg = "已复制规范编号与 FTP 链接";
+
+      const wiList = sp.wi_refs || [];
+      const wiHtml = wiList.length
+        ? wiList.map(w => {
+            const existsLocal = DB.wiByUid.has(String(w.uid));
+            const clickAttr = existsLocal
+              ? `onclick="openWiDrawer(decodeURIComponent('${encodeURIComponent(w.uid)}'))"`
+              : `style="cursor:default;opacity:.85;"`;
+            return `<div class="rel-item-row" ${clickAttr}>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <div>
+                  <span class="tag ${relTagClass(w.release)}">${esc(w.release)}</span>
+                  <span class="mono-code">${esc(w.acronym)}</span>
+                  ${w.wg ? `<span class="tag tag-wg">${esc(w.wg)}</span>` : ""}
+                </div>
+                <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">${w.pct}%</span>
+              </div>
+              <div class="sub-line" style="color:var(--text-2);margin-top:3px;">${esc(w.title)}${existsLocal ? "" : " (历史版本立项)"}</div>
+            </div>`;
+          }).join("")
+        : `<div class="sub-line">暂无关联立项记录。</div>`;
+
+      document.getElementById("drBody").innerHTML = `
+        <div>
+          <div style="margin-bottom:6px;">
+            <span class="tag ${sp.type === 'TR' ? 'tag-tr' : 'tag-ts'}">${esc(sp.type)}</span>
+            <span class="tag tag-wg tag-wg-lead">${esc(sp.wg || (sp.series + " 系列"))}</span>
+            ${(sp.releases || []).map(r => `<span class="tag ${relTagClass(r)}">${esc(r)}</span>`).join("")}
+          </div>
+          <h2 style="margin:0 0 6px;font-size:17px;color:var(--navy);">${esc(sp.type)} ${esc(sp.spec_no)} — ${esc(sp.series_cn)}</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            ${(sp.tech_domains || []).map(d => domainBadgeHtml(d, true)).join("")}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary" style="text-decoration:none;" href="${esc(sp.ftp_url)}" target="_blank" rel="noopener">打开 3GPP 官方 FTP 下载目录 ↗</a>
+            <button type="button" class="btn" onclick="copyCurrentDrawerCitation()">复制规范链接</button>
+          </div>
+        </div>
+
+        <div class="dr-sec">
+          <div class="dr-sec-hd">规范族谱概况</div>
+          <div class="kv-grid">
+            <div><div class="kv-lbl">归属 / 涉及工作组</div><div class="kv-val">${esc((sp.wgs || []).join(", ") || "-")}</div></div>
+            <div><div class="kv-lbl">覆盖 Release 跨度</div><div class="kv-val">${esc((sp.releases || []).join(" / ") || "-")}</div></div>
+            <div><div class="kv-lbl">关联立项总数</div><div class="kv-val">${sp.wi_count} 个 WI/SI</div></div>
+            <div><div class="kv-lbl">最新活跃版本</div><div class="kv-val">${esc(sp.latest_release || "-")}</div></div>
+          </div>
+        </div>
+
+        <div class="dr-sec">
+          <div class="dr-sec-hd">双向反查：涉及此规范的 WI / SI 立项 (${wiList.length})</div>
+          ${wiHtml}
+        </div>
+      `;
     }
 
-    async function init() {
-      try {
-        const saved = localStorage.getItem("3gpp_portal_mode");
-        if (saved === "tech" || saved === "plain") {
-          STATE.mode = saved;
-          const isTech = saved === "tech";
-          document.body.classList.toggle("tech-mode", isTech);
-          document.getElementById("btnPlain").classList.toggle("active", !isTech);
-          document.getElementById("btnTech").classList.toggle("active", isTech);
-          document.getElementById("modeBadge").textContent = isTech ? "专业视角 · 规范与干货" : "科普视角 · 中文导读";
-          document.getElementById("heroDesc").textContent = isTech
-            ? "当前为「专业视角」：展示英文原题、冻结里程碑（Stage 3 / ASN.1）、涉及 TSG/WG/规范号及正文提炼的技术要点。"
-            : "自动聚合 3GPP 官方会议日程、最新新闻与 Release 演进动态。当前为「科普视角」，自动将英文动态转为中文大白话导读。";
-        }
-      } catch (_) {}
+    /* ===== Global Search Dropdown ===== */
+    const TYPE_LABELS = {
+      domain: "技术赛道", work_item: "立项 WI/SI", spec: "规范 TS/TR",
+      meeting: "会议", session: "议程", news: "官方动态", glossary: "科普"
+    };
 
-      const today = getTodayYmd();
-      try {
-        const mr = await fetch("data/manifest.json?t=" + Date.now());
-        if (mr.ok) {
-          const list = (await mr.json()).meetings || [];
-          STATE.manifest = list;
-          document.getElementById("stMt").textContent = list.length;
-          document.getElementById("stLive").textContent = list.filter(m => getPhase(m, today) === "live").length;
-          document.getElementById("stUp").textContent = list.filter(m => getPhase(m, today) === "upcoming").length;
-        }
-      } catch (_) {}
+    function onGlobalSearch(raw) {
+      const q = (raw || "").trim().toLowerCase();
+      const drop = document.getElementById("globalSearchDrop");
+      if (!q) { drop.classList.remove("open"); drop.innerHTML = ""; return; }
 
-      try {
-        const rr = await fetch("data/releases.json?t=" + Date.now());
-        if (rr.ok) {
-          const rd = await rr.json();
-          STATE.releases = rd.items || [];
-          const el = document.getElementById("releasesUpdated");
-          if (el && rd.updated_at) el.textContent = "更新于 " + rd.updated_at;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const hits = [];
+      for (const item of DB.searchIndex) {
+        const hay = item._hay;
+        let ok = true;
+        for (const tk of tokens) { if (!hay.includes(tk)) { ok = false; break; } }
+        if (ok) {
+          hits.push(item);
+          if (hits.length >= 16) break;
         }
-      } catch (_) {}
+      }
+      DB.lastSearchHits = hits;
+
+      if (!hits.length) {
+        drop.innerHTML = `<div class="sd-head"><span>未找到匹配 “${esc(raw)}” 的记录</span><button type="button" class="btn btn-sm" onclick="closeSearchDrop()">关闭</button></div>`;
+        drop.classList.add("open");
+        return;
+      }
+
+      drop.innerHTML = `<div class="sd-head"><span>共展示前 ${hits.length} 条全库匹配结果</span><span>Esc 关闭</span></div>` +
+        hits.map((h, idx) => {
+          const tLbl = TYPE_LABELS[h.type] || h.type;
+          return `<div class="sd-item" onclick="handleSearchSelectByIdx(${idx})">
+            <div class="sd-item-top">
+              <span class="tag">${esc(tLbl)}</span>
+              ${h.tag ? `<span class="tag tag-wg">${esc(h.tag)}</span>` : ""}
+              <span class="sd-title">${esc(h.title)}</span>
+            </div>
+            <div class="sd-meta">${esc(h.date || "")}${h.date && h.summary ? " · " : ""}${esc(h.summary || "")}</div>
+          </div>`;
+        }).join("");
+      drop.classList.add("open");
+    }
+
+    function closeSearchDrop() {
+      document.getElementById("globalSearchDrop").classList.remove("open");
+    }
+
+    function handleSearchSelectByIdx(idx) {
+      const h = DB.lastSearchHits[idx];
+      closeSearchDrop();
+      if (!h) return;
+      const u = String(h.url || "").trim();
+      if (!u) return;
+      if (u.startsWith("#")) {
+        routeByHash(u);
+        return;
+      }
+      if (u.startsWith("schedule.html")) {
+        window.open(SCHEDULE_BASE + u.slice("schedule.html".length), "_blank", "noopener");
+        return;
+      }
+      if (/^https?:\/\//i.test(u)) {
+        window.open(u, "_blank", "noopener");
+        return;
+      }
+      window.location.href = u;
+    }
+
+    /* ===== Hash Deep-Link Routing ===== */
+    function routeByHash(hashStr) {
+      let h = String(hashStr || window.location.hash || "").trim();
+      try { h = decodeURIComponent(h); } catch (_) {}
+      if (!h || h === "#") return;
+      if (h.startsWith("#wi:")) {
+        switchTab("wp");
+        openWiDrawer(h.slice(4));
+      } else if (h.startsWith("#spec:")) {
+        switchTab("specs");
+        openSpecDrawer(h.slice(6));
+      } else if (h.startsWith("#taxonomy:")) {
+        jumpToTaxonomy(h.slice(10));
+      } else if (h === "#news" || h === "#releases" || h === "#schedules") {
+        switchTab("sched");
+      }
+    }
+
+    /* ===== Keyboard Shortcuts ===== */
+    document.addEventListener("keydown", ev => {
+      const tag = (ev.target && ev.target.tagName || "").toUpperCase();
+      const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        const inp = document.getElementById("globalSearchInput");
+        inp.focus(); inp.select();
+        return;
+      }
+      if (ev.key === "/" && !inInput) {
+        ev.preventDefault();
+        const inp = document.getElementById("globalSearchInput");
+        inp.focus(); inp.select();
+        return;
+      }
+      if (ev.key === "Escape") {
+        closeSearchDrop();
+        closeDrawer();
+        return;
+      }
+      if (!inInput && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+        if (ev.key === "1") switchTab("wp");
+        else if (ev.key === "2") switchTab("specs");
+        else if (ev.key === "3") switchTab("tax");
+        else if (ev.key === "4") switchTab("sched");
+      }
+    });
+
+    document.addEventListener("click", ev => {
+      if (!ev.target.closest(".global-search-wrap")) closeSearchDrop();
+    });
+
+    /* ===== Bootstrap Data Loading ===== */
+    async function fetchJsonSafe(path) {
+      try {
+        const resp = await fetch(path + "?t=" + Date.now());
+        if (!resp.ok) return null;
+        return await resp.json();
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function bootstrap() {
+      loadLocalUserState();
+      setMode(DB.mode);
+
+      const [wpData, spData, taxData, manData, relData, newsData, idxData] = await Promise.all([
+        fetchJsonSafe("data/work_plan.json"),
+        fetchJsonSafe("data/specs_registry.json"),
+        fetchJsonSafe("data/tech_taxonomy.json"),
+        fetchJsonSafe("data/manifest.json"),
+        fetchJsonSafe("data/releases.json"),
+        fetchJsonSafe("data/news.json"),
+        fetchJsonSafe("data/search_index.json")
+      ]);
+
+      // 1. Taxonomy
+      if (taxData && Array.isArray(taxData.domains)) {
+        DB.taxonomy = taxData.domains;
+        for (const d of DB.taxonomy) DB.domainById.set(d.id, d);
+        document.getElementById("cntTax").textContent = DB.taxonomy.length;
+        document.getElementById("kpiTaxTotal").textContent = DB.taxonomy.length;
+      }
+
+      // 2. Manifest (Meetings)
+      if (manData && Array.isArray(manData.meetings)) {
+        DB.manifest = manData.meetings;
+        for (const m of DB.manifest) DB.meetingById.set(String(m.id), m);
+        const today = getTodayYmd();
+        const liveCnt = DB.manifest.filter(m => getMeetingPhase(m, today) === "live").length;
+        const upCnt = DB.manifest.filter(m => getMeetingPhase(m, today) === "upcoming").length;
+        document.getElementById("cntMt").textContent = DB.manifest.length;
+        document.getElementById("kpiMtTotal").textContent = DB.manifest.length;
+        document.getElementById("kpiMtLive").textContent = `${liveCnt} Live`;
+        document.getElementById("kpiMtSub").textContent = `Live ${liveCnt} · 即将召开 ${upCnt} 场`;
+      }
+
+      // 3. Work Plan
+      if (wpData && Array.isArray(wpData.items)) {
+        DB.workPlanMeta = wpData;
+        DB.workItems = wpData.items.map(it => {
+          it._hay = [
+            it.uid, it.acronym, it.title, it.release, it.tsg, it.lead_wg,
+            ...(it.supporting_wgs || []), it.rapporteur, it.rapporteur_org,
+            it.wid_doc, it.status_report, ...(it.specs || []), ...(it.tech_domains || [])
+          ].join(" ").toLowerCase();
+          return it;
+        });
+        for (const it of DB.workItems) {
+          DB.wiByUid.set(String(it.uid), it);
+          if (it.parent_uid) {
+            const pk = String(it.parent_uid);
+            if (!DB.childrenByParent.has(pk)) DB.childrenByParent.set(pk, []);
+            DB.childrenByParent.get(pk).push(it);
+          }
+        }
+        const st = (wpData.summary && wpData.summary.by_status) || {};
+        const openTotal = (st.Active || 0) + (st.Planned || 0);
+        document.getElementById("cntWp").textContent = DB.workItems.length;
+        document.getElementById("kpiWpTotal").textContent = DB.workItems.length.toLocaleString();
+        document.getElementById("kpiWpActive").textContent = `${openTotal} 在研`;
+        document.getElementById("kpiWpSub").textContent = `全历史 ${wpData.total_all_releases || DB.workItems.length} 项 · 更新于 ${wpData.updated_at || ""}`;
+      }
+
+      // 4. Specs Registry
+      if (spData && Array.isArray(spData.items)) {
+        DB.specsMeta = spData;
+        DB.specs = spData.items.map(sp => {
+          sp._hay = [
+            sp.type, sp.spec_no, sp.series, sp.series_cn, sp.wg, ...(sp.wgs || []),
+            ...(sp.releases || []), ...(sp.tech_domains || []),
+            ...(sp.wi_refs || []).map(w => `${w.acronym} ${w.title}`)
+          ].join(" ").toLowerCase();
+          return sp;
+        });
+        for (const sp of DB.specs) DB.specByNo.set(String(sp.spec_no), sp);
+        const sm = spData.summary || {};
+        document.getElementById("cntSpecs").textContent = DB.specs.length;
+        document.getElementById("kpiSpecTotal").textContent = DB.specs.length.toLocaleString();
+        document.getElementById("kpiSpecSplit").textContent = `TS ${sm.ts_count || 0} / TR ${sm.tr_count || 0}`;
+      }
+
+      // 5. Releases & News
+      if (relData && Array.isArray(relData.items)) {
+        DB.releases = relData.items;
+        if (relData.updated_at) document.getElementById("releasesUpdated").textContent = "更新于 " + relData.updated_at;
+      }
+      if (newsData && Array.isArray(newsData.items)) {
+        DB.news = newsData.items;
+        if (newsData.updated_at) document.getElementById("newsUpdated").textContent = "更新于 " + newsData.updated_at;
+      }
+
+      // 6. Search Index
+      if (idxData && Array.isArray(idxData.items)) {
+        DB.searchIndex = idxData.items.map(x => {
+          x._hay = `${x.title || ""} ${x.tag || ""} ${x.summary || ""} ${x.date || ""}`.toLowerCase();
+          return x;
+        });
+      }
+
+      // Render all views
+      initWpFilterOptions();
+      applyWpFilters(true);
+      initSpecFilterOptions();
+      applySpecFilters(true);
+      renderTaxonomySidebar();
+      if (DB.taxonomy.length) selectDomain(DB.taxonomy[0].id, false);
       renderReleases();
-
-      try {
-        const nr = await fetch("data/news.json?t=" + Date.now());
-        if (nr.ok) {
-          const nd = await nr.json();
-          STATE.news = nd.items || [];
-          document.getElementById("stNews").textContent = STATE.news.length;
-          document.getElementById("newsUpdated").textContent = nd.updated_at ? ("更新于 " + nd.updated_at) : "";
-        }
-      } catch (_) { document.getElementById("stNews").textContent = "0"; }
+      renderMeetings();
       renderNews();
 
-      try {
-        const ir = await fetch("data/search_index.json?t=" + Date.now());
-        if (ir.ok) { STATE.index = (await ir.json()).items || []; }
-      } catch (_) {}
+      if (window.location.hash) routeByHash(window.location.hash);
     }
-    init();
+
+    window.addEventListener("hashchange", () => routeByHash(window.location.hash));
+    bootstrap();
   </script>
 </body>
 </html>
