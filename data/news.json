@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 12:15 (UTC+8)",
+  "updated_at": "2026-12-31 21:40 (UTC+8)",
   "source": "https://www.3gpp.org/news-events/3gpp-news",
   "total": 18,
   "items": [
@@ -336,11 +336,20 @@
       "title": "ATIS insights into work on Rel-20",
       "url": "https://www.3gpp.org/news-events/3gpp-news/rel-20-webinar",
       "date": "2026-04-14",
-      "title_cn": "",
-      "summary_plain": "",
-      "summary_tech": "",
-      "tech_points": [],
-      "refs": [],
+      "title_cn": "6G标准新进展：5G升级与6G研究同步推进",
+      "summary_plain": "国际通信标准组织明确了下一代版本路线图，在持续升级5G的同时开展6G早期研究，为未来智能感知网络落地提供稳定预期。",
+      "summary_tech": "Rel-20并行5G-A与6G研究，SA1已完成6G需求研究TR22.870，TSG SA正按2026年9月Stage 2完成及2027年3月冻结推进。",
+      "tech_points": [
+        "Stage 2定于2026年9月完成，Stage 3将于2027年3月冻结。",
+        "SA1已完成TR22.870研究，明确智能、感知且稳健的6G业务需求。",
+        "Rel-20兼顾5G-A与6G研究，SA2/SA6推进Stage 2。"
+      ],
+      "refs": [
+        "Rel-20",
+        "TSG SA",
+        "SA1",
+        "TR22.870"
+      ],
       "tags": [
         "6G",
         "Rel-20"
